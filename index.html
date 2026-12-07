@@ -7,7 +7,7 @@
 :root{--bg:#040710;--s:#0b1120;--b:rgba(148,163,184,.16);--p:#2563eb;--a:#38bdf8;--ok:#10b981;--w:#f59e0b;--t:#f8fafc;--m:#94a3b8;--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:100%;margin:0;padding:0;background:radial-gradient(ellipse at 50% -18%,#1a3366,#040710 62%);color:var(--t);font-family:system-ui,-apple-system,Arial,sans-serif;overflow:hidden;overscroll-behavior:none;overscroll-behavior-y:none;touch-action:none}
-.scroll-container{overscroll-behavior:none;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.scroll-container{overscroll-behavior:none;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
 .app{max-width:640px;width:100%;height:100%;max-height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:rgba(7,11,22,.76);backdrop-filter:blur(20px);border-inline:1px solid rgba(148,163,184,.08);overscroll-behavior:none;overscroll-behavior-y:none;touch-action:none}
 .vhid{position:fixed;top:-150px;left:-150px;width:1px;height:1px;opacity:0;pointer-events:none}
 header{padding:10px 13px;background:rgba(9,14,26,.92);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
@@ -26,7 +26,7 @@ header{padding:10px 13px;background:rgba(9,14,26,.92);border-bottom:1px solid va
 .kslot{display:flex;align-items:center;gap:5px;background:#0c1426;border:1px solid var(--b);border-radius:11px;padding:5px 7px}.kslot.lck{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.07)}
 .ksel{background:#060a13;border:1px solid var(--b);color:var(--t);border-radius:8px;padding:5px 4px;font-size:.7rem;outline:none;max-width:96px}
 .inp{background:#060a13;border:1px solid var(--b);color:var(--t);border-radius:9px;padding:6px 9px;font-size:.8rem;outline:none;font-family:inherit;width:100%}
-#chat{flex:1;min-height:0;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;touch-action:none;-webkit-overflow-scrolling:touch}
+#chat{flex:1;min-height:0;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;touch-action:none;overscroll-behavior:none;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
 .msg{max-width:88%;padding:11px 15px;border-radius:20px;font-size:.93rem;line-height:1.58;word-break:break-word;display:flex;flex-direction:column;gap:8px;-webkit-touch-callout:none;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .msg.u{align-self:flex-start;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-bottom-right-radius:5px}.msg.u.med{background:transparent;padding:0;box-shadow:none}
 .msg.a{align-self:flex-end;background:rgba(13,20,36,.92);border:1px solid var(--b);border-bottom-left-radius:5px}.msg.sel{outline:2.5px solid #22d3ee}.msg img{width:100%;max-width:300px;border-radius:14px;display:block;border:1px solid var(--b);cursor:pointer}
@@ -141,7 +141,7 @@ const EQ={deep:["lowshelf",140,6.5,"peaking",600,-2.5,"lowpass",3800,0,.95],muff
 let curCat="all",cls=[],libs=[],selV=V16[0],kS=jp(lg("y_kslots"),"[]"),kL={},akI=jp(lg("y_kidx"),"{}"),kC={},hist=[],att=null,lastOut=null,db=null,lRE=null,aVO=null,_eSp=null,_eTs=0,_vSp=null,_vTs=0,_awV=[],_awT=0,clE=null,_gC={},_mC={},clB=0,actx=null,curA=null,curSrc=null,curR=null,wsR=null,isSpk=0,isBusy=0,epoch=0,liveOn=0,liveId=0,liveTurn=0,bargeTs=0,monStartTs=0,spkStartTs=0,micMuted=0,eC={},lStr=null,lRec=null,lSR=null,lStop=0,srBlocked=0,ctxTarget=null,selMode=0,sC={},chatSeq=0,aNs=3.2,cAb=null,lML=0,lastGood=lg("y_lg")||"",activeWb=null,lastSpkEnd=0,logoPng="",camStr=null,camFacing="environment",camRec=null,camCs=[],camIv=null,rStr=null,rMr=null,rCs=[],rBlob=null,rSec=0,rIv=null,rCtx=null,rAn=null,rAu=null,_edgeCd=0,_lastEdgeSp="",audUnlocked=0;
 const audEl=new Audio();audEl.playsInline=true;
 
-function updChatTA(){const c=$("chat");if(c)c.style.touchAction=(c.scrollHeight>c.clientHeight+2)?"pan-y":"none";}
+function updChatTA(){const c=$("chat");if(!c)return;const canScroll=c.scrollHeight>c.clientHeight+2;c.style.touchAction=canScroll?"pan-y":"none";c.style.overflowY=canScroll?"auto":"hidden";}
 (function(){
   let startX=0,startY=0;
   window.addEventListener("touchstart",e=>{if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}},{passive:true});
@@ -151,12 +151,17 @@ function updChatTA(){const c=$("chat");if(c)c.style.touchAction=(c.scrollHeight>
     if(sc?.classList.contains("catbar")){if(abs(dy)>=abs(dx)&&e.cancelable)e.preventDefault();return;}
     if(sc){
       const canScroll=sc.scrollHeight>sc.clientHeight+2,atTop=sc.scrollTop<=0,atBot=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1;
-      if((!canScroll||(atTop&&isPullingDown)||(atBot&&!isPullingDown))&&e.cancelable&&abs(dy)>1)e.preventDefault();
+      if(!canScroll||(atTop&&isPullingDown)||(atBot&&!isPullingDown)){if(e.cancelable)e.preventDefault();}
       return;
     }
     if(e.cancelable)e.preventDefault();
   },{passive:false});
-  window.addEventListener("wheel",e=>{if(!e.target.closest(".scroll-container,.catbar")&&e.cancelable)e.preventDefault();},{passive:false});
+  window.addEventListener("wheel",e=>{
+    const sc=e.target.closest(".scroll-container,.catbar");
+    if(!sc){if(e.cancelable)e.preventDefault();return;}
+    const canScroll=sc.scrollHeight>sc.clientHeight+2,atTop=sc.scrollTop<=0&&e.deltaY<0,atBot=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1&&e.deltaY>0;
+    if((!canScroll||atTop||atBot)&&e.cancelable)e.preventDefault();
+  },{passive:false});
   window.addEventListener("scroll",()=>{if(window.scrollY||window.scrollX)window.scrollTo(0,0);},{passive:true});
 })();
 
