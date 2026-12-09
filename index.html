@@ -4,18 +4,19 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="theme-color" content="#070a12"/><title>yaniv • Studio Pro</title>
 <link id="favIco" rel="icon" type="image/png"/><link id="appIco" rel="apple-touch-icon"/>
 <style>
-:root{--bg:#070a12;--s:#0e1422;--s2:#141d31;--b:rgba(148,163,184,.16);--p:#10b981;--v:#6366f1;--a:#2dd4bf;--ok:#10b981;--w:#f59e0b;--t:#f8fafc;--m:#94a3b8;--sab:env(safe-area-inset-bottom,0px)}
+:root{--bg:#070a12;--s:#0e1422;--b:rgba(148,163,184,.16);--p:#10b981;--v:#6366f1;--a:#2dd4bf;--ok:#10b981;--w:#f59e0b;--t:#f8fafc;--m:#94a3b8;--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0;background:radial-gradient(ellipse at 12% -10%,rgba(16,185,129,.2),transparent 52%),radial-gradient(ellipse at 88% -10%,rgba(99,102,241,.22),transparent 52%),#070a12;color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden;overscroll-behavior:none;overscroll-behavior-y:none;touch-action:none}
+html,body{position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0;background:radial-gradient(ellipse at 12% -10%,rgba(16,185,129,.2),transparent 52%),radial-gradient(ellipse at 88% -10%,rgba(99,102,241,.22),transparent 52%),#070a12;color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden;overscroll-behavior:none;overscroll-behavior-y:none;touch-action:pan-y}
+button,label,a,input,select,.pill,.btn,.cbtn,.chip,.vo,.cattab{touch-action:manipulation}
 .scroll-container{overscroll-behavior:contain;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .app{max-width:680px;width:100%;height:100%;min-height:0;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:rgba(11,16,28,.88);backdrop-filter:blur(24px);border-inline:1px solid rgba(255,255,255,.07);overscroll-behavior:none}
 .vhid{position:fixed;top:-150px;left:-150px;width:1px;height:1px;opacity:0;pointer-events:none}
-header{padding:10px 12px;background:rgba(11,16,28,.96);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;z-index:30}
-.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.12rem;cursor:pointer}.btxt{background:linear-gradient(90deg,#fff,#5eead4,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header{padding:9px 11px;background:rgba(11,16,28,.96);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;z-index:30}
+.brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:1.1rem;cursor:pointer}.btxt{background:linear-gradient(90deg,#fff,#5eead4,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .rdy{display:none;background:linear-gradient(135deg,#10b981,#6366f1);color:#fff;font-size:.66rem;font-weight:800;padding:3px 8px;border-radius:99px;border:1px solid rgba(94,234,212,.6);animation:pls 1.2s infinite;cursor:pointer}.rdy.on{display:inline-flex}
 .row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.f1{flex:1;min-width:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.col{display:flex;flex-direction:column;gap:7px}.sb{justify-content:space-between}
-.pill,.btn,.cbtn{border:1px solid var(--b);background:rgba(20,29,49,.94);color:var(--t);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:700;transition:transform .12s;text-decoration:none}
-.pill{border-radius:99px;padding:6px 10px;font-size:.71rem;white-space:nowrap}.pill:active,.btn:active,.cbtn:active{transform:scale(.95)}
+.pill,.btn,.cbtn{border:1px solid var(--b);background:rgba(20,29,49,.94);color:var(--t);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-weight:700;transition:transform .12s;text-decoration:none}
+.pill{border-radius:99px;padding:5px 9px;font-size:.7rem;white-space:nowrap}.pill:active,.btn:active,.cbtn:active{transform:scale(.94)}
 .pill.on{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.55);color:#6ee7b7}.pill.muted{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.42);color:#fca5a5}
 .btn{border-radius:12px;padding:9px 12px;font-size:.8rem}.bp{background:linear-gradient(135deg,#10b981,#0d9488);border-color:#34d399;color:#fff}.bv{background:linear-gradient(135deg,#6366f1,#4f46e5);border-color:#a5b4fc;color:#fff}.ba{background:linear-gradient(135deg,#06b6d4,#0284c7);border-color:#38bdf8;color:#fff}.bw{background:linear-gradient(135deg,#d97706,#f59e0b);border-color:#fbbf24;color:#0f172a}.bd{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.42);color:#fca5a5}.sm{padding:5px 10px;font-size:.72rem}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
@@ -41,15 +42,16 @@ header{padding:10px 12px;background:rgba(11,16,28,.96);border-bottom:1px solid v
 .songCard{background:linear-gradient(145deg,rgba(16,185,129,.12),rgba(99,102,241,.14));border:1px solid rgba(45,212,191,.32);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:240px;max-width:100%}
 .songTop{display:flex;align-items:center;gap:10px}.songArt{width:50px;height:50px;border-radius:11px;object-fit:cover;background:#0b1220;border:1px solid var(--b);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.35rem}
 .songMeta{flex:1;min-width:0}.songTitle{font-weight:800;font-size:.85rem;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.songArtist{font-size:.72rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.songSrc{font-size:.63rem;color:#5eead4;margin-top:2px;font-weight:700}.songAudio{width:100%;height:36px;border-radius:99px;outline:none}
-.dock{padding:6px 10px calc(12px + var(--sab));display:flex;flex-direction:column;gap:6px;flex-shrink:0;position:relative;z-index:20}
-.dcard{background:rgba(14,20,34,.97);border:1px solid rgba(148,163,184,.22);border-radius:24px;padding:8px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -8px 28px rgba(0,0,0,.48)}
+.dock{padding:6px 8px calc(10px + var(--sab));display:flex;flex-direction:column;gap:6px;flex-shrink:0;position:relative;z-index:20}
+.dcard{background:rgba(14,20,34,.97);border:1px solid rgba(148,163,184,.22);border-radius:22px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -8px 28px rgba(0,0,0,.48)}
 #attBar{display:none;align-items:center;gap:8px;background:#070c16;border:1px solid var(--b);border-radius:12px;padding:6px 9px;font-size:.78rem}#attBar img{width:38px;height:38px;border-radius:7px;object-fit:cover;flex-shrink:0}
-.irow{display:flex;gap:6px;align-items:center;justify-content:space-between}.cbtn{width:40px;height:40px;border-radius:50%;font-size:1.1rem;font-weight:800;flex-shrink:0;position:relative;z-index:25}
+.irow{display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:nowrap;width:100%}
+.cbtn{width:35px;height:35px;border-radius:50%;font-size:1rem;font-weight:800;flex-shrink:0;padding:0;position:relative;z-index:25}
 .cbtn.on{background:linear-gradient(135deg,#10b981,#0d9488);border-color:#34d399;color:#fff}
-.cbtn.music{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(99,102,241,.22));border-color:rgba(245,158,11,.48);color:#fde68a;font-size:1rem}
-.cbtn.vidweb{background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(16,185,129,.22));border-color:rgba(45,212,191,.48);color:#99f6e4;font-size:.95rem}
-.cbtn.stp{display:inline-flex;border-radius:12px;background:rgba(23,32,51,.95);border-color:rgba(148,163,184,.3);color:#cbd5e1;font-size:.95rem}.cbtn.stp.on{background:linear-gradient(135deg,#dc2626,#b91c1c);border-color:#f87171;color:#fff;box-shadow:0 0 12px rgba(239,68,68,.45)}
-.gem-trig{height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(165,180,252,.65);background:linear-gradient(145deg,#ecfeff,#a7f3d0 45%,#818cf8);color:#0f172a;font-size:.78rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px}.gem-trig.on{background:linear-gradient(160deg,#ccfbf1,#5eead4);color:#042f2e;animation:pls 1s infinite}
+.cbtn.music{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(99,102,241,.22));border-color:rgba(245,158,11,.48);color:#fde68a;font-size:.95rem}
+.cbtn.vidweb{background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(16,185,129,.22));border-color:rgba(45,212,191,.48);color:#99f6e4;font-size:.9rem}
+.cbtn.stp{display:inline-flex;border-radius:10px;background:rgba(23,32,51,.95);border-color:rgba(148,163,184,.3);color:#cbd5e1;font-size:.85rem}.cbtn.stp.on{background:linear-gradient(135deg,#dc2626,#b91c1c);border-color:#f87171;color:#fff;box-shadow:0 0 12px rgba(239,68,68,.45)}
+.gem-trig{height:35px;padding:0 11px;border-radius:99px;border:1px solid rgba(165,180,252,.65);background:linear-gradient(145deg,#ecfeff,#a7f3d0 45%,#818cf8);color:#0f172a;font-size:.74rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap}.gem-trig.on{background:linear-gradient(160deg,#ccfbf1,#5eead4);color:#042f2e;animation:pls 1s infinite}
 #gemLiveBar{display:none;flex-direction:column;gap:9px;padding:12px 12px calc(16px + var(--sab));background:linear-gradient(180deg,rgba(11,16,28,.97),rgba(16,185,129,.18));border-top:1px solid rgba(45,212,191,.38);flex-shrink:0;z-index:20}#gemLiveBar.on{display:flex}
 .gem-hdr{display:flex;align-items:center;justify-content:center;gap:8px}.lbadge{font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#6ee7b7}.lbadge.spk{background:rgba(99,102,241,.24);border-color:#a5b4fc;color:#e0e7ff}.lbadge.stp{background:rgba(245,158,11,.2);border-color:#f59e0b;color:#fde68a}
 .gem-st{text-align:center;font-size:.76rem;color:#cbd5e1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gem-row{display:flex;align-items:center;justify-content:center;gap:11px;direction:ltr}
@@ -57,7 +59,7 @@ header{padding:10px 12px;background:rgba(11,16,28,.96);border-bottom:1px solid v
 .gem-orb{width:136px;height:54px;border-radius:99px;background:radial-gradient(ellipse at 50% 95%,#059669,#2dd4bf 36%,#ccfbf1 70%,#fff);box-shadow:0 6px 22px rgba(45,212,191,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}.gem-orb.spk{background:radial-gradient(ellipse at 50% 90%,#4f46e5,#818cf8 40%,#e0e7ff 76%,#fff);box-shadow:0 6px 28px rgba(99,102,241,.75)}.gem-orb.usr{background:radial-gradient(ellipse at 50% 90%,#059669,#34d399 40%,#ecfdf5 76%,#fff)}
 #orbWave{width:110px;height:36px;display:block}@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.55)}50%{box-shadow:0 0 0 8px rgba(45,212,191,0)}}
 #cIn{width:100%;height:38px;background:transparent;border:none;color:var(--t);padding:0 6px;font-size:.96rem;outline:none}#cIn::placeholder{color:#64748b}
-.pop{position:absolute;bottom:calc(124px + var(--sab));right:10px;left:10px;background:rgba(14,20,34,.98);border:1px solid rgba(45,212,191,.35);border-radius:20px;padding:12px;display:none;flex-direction:column;gap:8px;z-index:80;box-shadow:0 16px 36px rgba(0,0,0,.72)}.pop.open{display:flex}
+.pop{position:absolute;bottom:calc(114px + var(--sab));right:10px;left:10px;background:rgba(14,20,34,.98);border:1px solid rgba(45,212,191,.35);border-radius:20px;padding:12px;display:none;flex-direction:column;gap:8px;z-index:80;box-shadow:0 16px 36px rgba(0,0,0,.72)}.pop.open{display:flex}
 .subpop{display:none;background:rgba(16,185,129,.1);border:1px solid rgba(45,212,191,.28);border-radius:12px;padding:7px}.subpop.open{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .mod{position:fixed;inset:0;background:rgba(0,0,0,.84);display:none;align-items:flex-end;justify-content:center;z-index:100}.mod.open{display:flex}#recMod{z-index:220}#clActMod,#ctxMod{z-index:230}#fsMod,#camMod{align-items:center;background:#000;z-index:250}#fsVid,#camVid{max-width:100%;max-height:76vh;width:100%;object-fit:contain}
 .camBar{position:fixed;bottom:calc(24px + var(--sab));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;z-index:260;padding:0 12px;flex-wrap:wrap}
@@ -111,19 +113,15 @@ header{padding:10px 12px;background:rgba(11,16,28,.96);border-bottom:1px solid v
 <div id="dockBox" class="dock">
   <div class="dcard">
     <div id="attBar"><img id="attThumb" style="display:none"/><div class="f1 col" style="gap:4px;min-width:0"><span id="attLbl" style="font-size:.75rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><div id="attModes" class="row" style="display:none;gap:4px"><button type="button" class="chip" data-mode="edit" onclick="sAM('edit')">✏️ ערוך</button><button type="button" class="chip" data-mode="video" onclick="sAM('video')">🎬 לסרטון</button><button type="button" class="chip" data-mode="ask" onclick="sAM('ask')">👁️ שאל</button></div></div><button type="button" class="btn bd sm" onclick="cAtt()">✕</button></div>
-    <input id="cIn" placeholder="שאל כל דבר, 'שיר ...' (MP3 מלא), או סרטון/תמונה..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <input id="cIn" placeholder="כתוב שאלה, 'שיר ...' (MP3 מלא), או נושא..." onkeydown="if(event.key==='Enter')sendMsg()"/>
     <div class="irow">
-      <div class="row">
-        <button type="button" class="cbtn" onclick="tPop('plusPop',event)">+</button>
-        <button type="button" id="starBtn" class="cbtn" onclick="tPop('starPop',event)">*</button>
-        <button type="button" class="cbtn music" title="שירים מלאים MP3" onclick="quickSongPrompt()">🎵</button>
-        <button type="button" class="cbtn vidweb" title="הורד סרטון מהאינטרנט MP4" onclick="quickVidPrompt()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2.5"/><polygon points="22 7 16 12 22 17 22 7"/></svg></button>
-      </div>
-      <div class="row">
-        <button type="button" id="stopChatBtn" class="cbtn stp" onclick="hStop()">■</button>
-        <button type="button" class="cbtn on" onclick="sendMsg()">➤</button>
-        <button type="button" id="liveBtn" class="gem-trig" onclick="tLiv()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg><span>Live</span></button>
-      </div>
+      <button type="button" class="cbtn" title="צרף" onclick="tPop('plusPop',event)">+</button>
+      <button type="button" id="starBtn" class="cbtn" title="יצירה מהירה" onclick="tPop('starPop',event)">*</button>
+      <button type="button" class="cbtn music" title="שירים MP3" onclick="quickSongPrompt()">🎵</button>
+      <button type="button" class="cbtn vidweb" title="הורד סרטון מהאינטרנט MP4" onclick="quickVidPrompt()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2.5"/><polygon points="22 7 16 12 22 17 22 7"/></svg></button>
+      <button type="button" id="stopChatBtn" class="cbtn stp" title="עצור" onclick="hStop()">■</button>
+      <button type="button" class="cbtn on" title="שלח" onclick="sendMsg()">➤</button>
+      <button type="button" id="liveBtn" class="gem-trig" onclick="tLiv()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg><span>Live</span></button>
     </div>
   </div>
 </div></div>
@@ -134,8 +132,8 @@ header{padding:10px 12px;background:rgba(11,16,28,.96);border-bottom:1px solid v
 <div id="vMod" class="mod" onclick="if(event.target===this)cM('vMod')"><div class="sheet scroll-container">
   <div class="row sb" style="border-bottom:1px solid var(--b);padding-bottom:8px"><strong>🎙️ פס הקול — שירים מלאים MP3, סרטונים ושיבוט</strong><button type="button" class="btn sm" onclick="cM('vMod')">✕</button></div>
   <div class="col" style="background:linear-gradient(145deg,rgba(16,185,129,.12),rgba(99,102,241,.12));border:1px solid rgba(45,212,191,.35);border-radius:14px;padding:10px">
-    <div class="row sb"><span style="font-size:.82rem;font-weight:800;color:#fde68a">🎵 שירים מלאים MP3 + סרטונים ותמונות מהרשת</span><span id="songBarSt" style="font-size:.68rem;color:#99f6e4">מוכן</span></div>
-    <div class="row"><input id="songBarIn" class="inp f1" placeholder="שם זמר ושיר או נושא לסרטון/תמונה..." onkeydown="if(event.key==='Enter')searchSongsInBar()"/><button type="button" class="btn bw sm" onclick="searchSongsInBar()">🔍 שיר MP3</button><button type="button" class="btn ba sm" onclick="searchWebVidInBar()">🎬 סרטון MP4</button></div>
+    <div class="row sb"><span style="font-size:.82rem;font-weight:800;color:#fde68a">🎵 שירים באורך מלא MP3 + סרטונים מהרשת</span><span id="songBarSt" style="font-size:.68rem;color:#99f6e4">מוכן</span></div>
+    <div class="row"><input id="songBarIn" class="inp f1" placeholder="שם זמר ושיר או נושא לסרטון..." onkeydown="if(event.key==='Enter')searchSongsInBar()"/><button type="button" class="btn bw sm" onclick="searchSongsInBar()">🔍 שיר MP3</button><button type="button" class="btn ba sm" onclick="searchWebVidInBar()">🎬 סרטון MP4</button></div>
     <div id="songBarResults" class="col" style="gap:7px"></div>
   </div>
   <div class="col" style="background:#090e1a;border:1px solid var(--b);border-radius:14px;padding:10px">
@@ -148,7 +146,7 @@ header{padding:10px 12px;background:rgba(11,16,28,.96);border-bottom:1px solid v
       <input id="audImp" class="vhid" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.opus" onchange="impClone(event)"/>
     </div>
     <div class="row sb">
-      <span id="cloneSt" style="font-size:.72rem;color:var(--m)">פותח רשם קול בפלאפון או קבצי שמע בלבד (עד דקה).</span>
+      <span id="cloneSt" style="font-size:.72rem;color:var(--m)">רשם קול בפלאפון או קבצי שמע בלבד (עד דקה).</span>
       <div class="row"><button type="button" class="chip" onclick="openRec()">💻 רשם דפדפן</button><button type="button" id="clPrevBtn" class="chip" style="display:none" onclick="pAC()">🔊 שמע</button></div>
     </div>
   </div>
@@ -196,7 +194,7 @@ const audEl=new Audio();audEl.playsInline=true;
 function updChatTA(){const c=$("chat");if(c)c.style.touchAction="pan-y";}
 (function(){
   let sy0=0,sx0=0;
-  window.addEventListener("touchstart",e=>{unlock();if(e.touches.length===1){sx0=e.touches[0].clientX;sy0=e.touches[0].clientY;}},{passive:true});
+  window.addEventListener("touchstart",e=>{if(e.touches.length===1){sx0=e.touches[0].clientX;sy0=e.touches[0].clientY;}},{passive:true});
   window.addEventListener("touchmove",e=>{
     if(e.touches.length!==1)return;
     const cy=e.touches[0].clientY,cx=e.touches[0].clientX,pd=cy>sy0,sc=e.target.closest(".scroll-container,.catbar");
@@ -262,8 +260,8 @@ async function rwk(p,fn,alive=()=>true){const ss=gKS(p);if(!ss.length)return nul
 async function gp(k,m,b,ms=6500){const r=await pj(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(k)}`,b,{},ms);if(!r.ok)throw{status:r.status};return await r.json();}
 async function op(u,k,b,ms=5500){const r=await pj(u,b,k?{Authorization:`Bearer ${k}`}:{},ms);if(!r.ok)throw{status:r.status};return(await r.json())?.choices?.[0]?.message?.content?.trim()||null;}
 
-const uCS=()=>{$("stopChatBtn")?.classList.toggle("on",!!(isSpk||isBusy));},txw=(st,fn)=>new Promise(r=>{if(!db)return r();const t=db.transaction(st,"readwrite");fn(t.objectStore(st));t.oncomplete=r;t.onerror=r;}),txr=st=>new Promise(r=>{if(!db)return r([]);db.transaction(st,"readonly").objectStore(st).getAll().onsuccess=e=>r(e.target.result||[]);});
-function initDB(){return new Promise(r=>{const q=indexedDB.open("YanivStudioDB_v2",2);q.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains("clones"))d.createObjectStore("clones",{keyPath:"id"});if(!d.objectStoreNames.contains("media"))d.createObjectStore("media",{keyPath:"id"});};q.onsuccess=e=>{db=e.target.result;r();};q.onerror=()=>r();});}
+const uCS=()=>{$("stopChatBtn")?.classList.toggle("on",!!(isSpk||isBusy));},txw=(st,fn)=>new Promise(r=>{if(!db)return r();try{const t=db.transaction(st,"readwrite");fn(t.objectStore(st));t.oncomplete=r;t.onerror=r;}catch{r();}}),txr=st=>new Promise(r=>{if(!db)return r([]);try{db.transaction(st,"readonly").objectStore(st).getAll().onsuccess=e=>r(e.target.result||[]);}catch{r([]);}});
+function initDB(){return new Promise(r=>{let dn=0;const fin=()=>{if(!dn){dn=1;r();}};setTimeout(fin,1200);try{const q=indexedDB.open("YanivStudioDB_v2",2);q.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains("clones"))d.createObjectStore("clones",{keyPath:"id"});if(!d.objectStoreNames.contains("media"))d.createObjectStore("media",{keyPath:"id"});};q.onsuccess=e=>{db=e.target.result;fin();};q.onerror=fin;q.onblocked=fin;}catch{fin();}});}
 async function lCl(){cls=(await txr("clones")).sort((a,b)=>b.ts-a.ts).map(c=>({...c,sampleBlob:c.wavBuf?new Blob([c.wavBuf],{type:c.mime||"audio/wav"}):null,cloneBlob:c.clBuf?new Blob([c.clBuf],{type:c.clMime||"audio/wav"}):(c.wavBuf?new Blob([c.wavBuf],{type:c.mime||"audio/wav"}):null)}));return cls;}
 const sCl=o=>{const{sampleBlob,cloneBlob,...cl}=o;return txw("clones",s=>s.put(cl));};
 async function dCl(id){await txw("clones",s=>s.delete(id));await lCl();if(selV.id===id){selV=cls[0]||V16[0];ls("y_vid",selV.id);uVP();}rVs();T("נמחק");}
@@ -586,8 +584,7 @@ async function shrL(vo=null){$("plusPop").classList.remove("open");let bl=lastOu
 
 D.addEventListener("click",e=>{if(!e.target.closest(".dock")&&!e.target.closest("#gemLiveBar")&&!e.target.closest(".pop")){$("plusPop").classList.remove("open");$("starPop").classList.remove("open");}});
 D.addEventListener("visibilitychange",()=>{if(!D.hidden)D.title="yaniv • Studio Pro";});
-window.addEventListener("DOMContentLoaded",async()=>{prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();await initDB();await lCl();await lLb();const sv=lg("y_vid"),all=[...cls,...V16];selV=(sv&&all.find(x=>x.id===sv))||V16[0];uVP();rVs();rHub
-                                                     rHub();SS?.getVoices();setTimeout(()=>{gGC();syncAll();},600);setInterval(syncAll,9e4);});
+window.addEventListener("DOMContentLoaded",async()=>{prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();try{await initDB();await lCl();await lLb();}catch{}const sv=lg("y_vid"),all=[...cls,...V16];selV=(sv&&all.find(x=>x.id===sv))||V16[0];uVP();rVs();rHub();SS?.getVoices();setTimeout(()=>{gGC();syncAll();},600);setInterval(syncAll,9e4);});
 </script>
 </body>
 </html>
