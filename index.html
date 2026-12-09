@@ -587,3 +587,7 @@ async function shrL(vo=null){$("plusPop").classList.remove("open");let bl=lastOu
 D.addEventListener("click",e=>{if(!e.target.closest(".dock")&&!e.target.closest("#gemLiveBar")&&!e.target.closest(".pop")){$("plusPop").classList.remove("open");$("starPop").classList.remove("open");}});
 D.addEventListener("visibilitychange",()=>{if(!D.hidden)D.title="yaniv • Studio Pro";});
 window.addEventListener("DOMContentLoaded",async()=>{prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();await initDB();await lCl();await lLb();const sv=lg("y_vid"),all=[...cls,...V16];selV=(sv&&all.find(x=>x.id===sv))||V16[0];uVP();rVs();rHub
+                                                     rHub();SS?.getVoices();setTimeout(()=>{gGC();syncAll();},600);setInterval(syncAll,9e4);});
+</script>
+</body>
+</html>
