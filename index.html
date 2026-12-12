@@ -475,7 +475,28 @@ async function rMJ(kind,prompt,rAtt){
         if(!res&&!cn&&gK("hf").length)res=await rwk("hf",async k=>{const r=await pj("https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",{inputs:en},{Authorization:`Bearer ${k}`},16e3);if(!r.ok)throw{status:r.status};return(r.headers.get("content-type")||"").startsWith("image")?await r.blob():null;},okCb);
         if(!res&&!cn){try{res=await Promise.any([pollImgGen(en,okCb).then(r=>r||Promise.reject()),hGen({prompt:en,params:{width:512,height:512,steps:20}},okCb).then(r=>r||Promise.reject())]);}catch{}}
         if(!res&&!cn)res=await grRun(["black-forest-labs/FLUX.1-schnell","stabilityai/sdxl-turbo"],{ms:22e3,okCb,hubCh:"img",actLbl:"יצירה",psFilter:ps=>ps.some(x=>(x.parameter_name||"").includes("prompt")),onArgs:ps=>ps.map((x,i)=>((x.parameter_name||"").includes("prompt")||i===0)?en:(x.parameter_has_default?x.parameter_default:null))});
-      }else{if(!res&&!cn&&gK("fal").length)res=await rFV(en,prImg?prImg.b64:null);if(!res&&!cn)res=await gzV(en,prImg?prImg.blob:null,dur,okCb);}}catch{}}
+      }else{if(!res&&!cn="pwrap"><div style="display:flex;justify-content:space-between;font-size:.78rem"><span id="plbl">${isV?"מכין סרטון...":(isEd?"עורך תמונה...":"יוצר תמונה...")}</span><strong id="ppct">2%</strong><button type="button" id="mcanc" class="chip">⏹</button></div><div class="pbar"><div id="pfil" class="pfill"></div></div></div>`;
+  b.querySelector("#mcanc").onclick=()=>{cn=1;clearInterval(iv);b.remove();updChatTA();};$("chat").appendChild(b);updChatTA();$("chat").scrollTop=9e9;
+  let pct=2,ceilP=88;const setP=(n,lb,nc=null)=>{pct=max(pct,min(n,100));if(nc!==null)ceilP=nc;b.querySelector("#ppct").innerText=floor(pct)+"%";b.querySelector("#pfil").style.width=pct+"%";if(lb)b.querySelector("#plbl").innerText=lb;};
+  iv=setInterval(()=>{if(pct<ceilP){pct+=isV?(pct<45?1.4:.55):(pct<65?2.5:.8);b.querySelector("#ppct").innerText=floor(pct)+"%";b.querySelector("#pfil").style.width=pct+"%";}},450);let fb=null;
+  if(isExt&&rAtt?.vidObj?.segments?.length)fb=await exF(rAtt.vidObj.segments[rAtt.vidObj.segments.length-1],1);else if(isVE2)fb=await exF(rAtt.blob,0);
+  let prImg=fb?await pIm(fb,1024):(rAtt?.type==="image"?await pIm(rAtt.blob,1024):null);
+  if(isV&&prImg&&(isVE2||isVE(prompt))&&!cn){setP(18,"עורך פריים...",35);const edEn=await bIP(prompt,prImg.blob,1),edB=await edIm(prImg,edEn,prompt,okCb);if(edB)prImg=await pIm(edB,1024);}
+  const spObj=pSp(prompt);setP(28,"מתחבר לשרת...",82);
+  const en=isV?await bVP(prompt,prImg?prImg.blob:null,isExt):await bIP(prompt,prImg?prImg.blob:null,isEd),audP=isV?mkVidAudio(prompt,dur,spObj,isExt):Promise.resolve(null);
+  let res=null,segs=[];
+  for(let pass=1;pass<=2&&!res&&!cn;pass++){
+    if(pass>1){sC={};kC={};await W(300);}
+    try{
+      if(isEd)res=await edIm(prImg||await pIm(rAtt.blob,1024),en,prompt,okCb);
+      else if(kind==="img"){
+        res=await rwk("gemini",k=>gIC(k,[{text:`${en}\n(${prompt})`}],2e4),okCb);
+        if(!res&&!cn&&gK("hf").length)res=await rwk("hf",async k=>{const r=await pj("https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",{inputs:en},{Authorization:`Bearer ${k}`},16e3);if(!r.ok)throw{status:r.status};return(r.headers.get("content-type")||"").startsWith("image")?await r.blob():null;},okCb);
+        if(!res&&!cn){try{res=await Promise.any([pollImgGen(en,okCb).then(r=>r||Promise.reject()),hGen({prompt:en,params:{width:512,height:512,steps:20}},okCb).then(r=>r||Promise.reject())]);}catch{}}
+        if(!res&&!cn)res=await grRun(["black-forest-labs/FLUX.1-schnell","stabilityai/sdxl-turbo"],{ms:18e3,okCb,hubCh:"img",actLbl:"יצירה",psFilter:ps=>ps.some(x=>(x.parameter_name||"").includes("prompt")),onArgs:ps=>ps.map((x,i)=>((x.parameter_name||"").includes("prompt")||i===0)?en:(x.parameter_has_default?x.parameter_default:null))});
+      }else{if(!res&&!cn&&gK("fal").length)res=await rFV(en,prImg?prImg.b64:null);if(!res&&!cn)res=await gzV(en,prImg?prImg.blob:null,dur,okCb);}
+    }catch{}
+  }
   if(isV&&res&&!cn)segs.push(res);const audRes=isV?await audP:null;clearInterval(iv);if(cn)return;
   if(!res){b.innerHTML="";const sp=ce("span");sp.innerText="השרת עמוס כרגע, נסה שוב.";b.appendChild(sp);updChatTA();return;}
   setP(100,"מוכן!",100);await W(90);const srvUsed=SRV.last(isV?"vid":"img");
@@ -596,16 +617,16 @@ async function startMon(sid){
     const mon=()=>{
       if(!liveOn||lStop||sid!==liveId||!lStr){try{sc.disconnect();}catch{}return;}
       an.getByteTimeDomainData(dt);let q=0;for(let i=0;i<dt.length;i++){const d=dt[i]-128;q+=d*d;}
-      const rm=micMuted?0:sqrt(q/dt.length);lML=rm;const warm=(Date.now()-monStartTs>550)&&(Date.now()-spkStartTs>600);
+      const rm=micMuted?0:sqrt(q/dt.length);lML=rm;const warm=(Date.now()-monStartTs>500)&&(Date.now()-spkStartTs>600);
       if(isSpk||isBusy){dOW(.82,"spk");if(warm&&!micMuted&&rm>max(22,aNs*3.2)){hits++;if(hits>=6){hits=0;barge();}}else hits=0;}
-      else{aNs=aNs*.92+rm*.08;dOW(min(1,rm/16),rm>max(3.5,aNs*1.5)?"usr":"idle");}
+      else{aNs=aNs*.92+rm*.08;dOW(min(1,rm/12),rm>max(2.2,aNs*1.32)?"usr":"idle");}
       requestAnimationFrame(mon);
     };
     mon();return 1;
   }catch{return 0;}
 }
 async function tLiv(){
-  unlock();const b=$("liveBtn"),gb=$("gemLiveBar"),dk=$("dockBox");
+  unlock();const b=$("liveBtn"),gb=$("liveBar"),dk=$("dockBox");
   if(liveOn){liveOn=0;liveId++;lStop=1;micMuted=0;hStop();try{lSR?.abort();}catch{}lSR=null;stopLStr();b.classList.remove("on");gb.classList.remove("on");dk.style.display="flex";const mb=$("micMuteBtn");if(mb){mb.classList.remove("muted");mb.innerText="🎙️";}return;}
   if(!navigator.mediaDevices?.getUserMedia&&!(window.SpeechRecognition||window.webkitSpeechRecognition)){T("אין מיקרופון");return;}
   liveOn=1;lStop=0;micMuted=0;srBlocked=0;const sid=++liveId;b.classList.add("on");gb.classList.add("on");dk.style.display="none";setLiveState("listen","מתחבר...");sLL(sid);
@@ -613,19 +634,19 @@ async function tLiv(){
 async function sLL(sid){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let srFails=0;if(!SR)srBlocked=1;
   while(liveOn&&!lStop&&sid===liveId){
-    while(liveOn&&(isBusy||isSpk||micMuted)&&sid===liveId){if(!lStr&&!micMuted&&srBlocked)await startMon(sid);if(isSpk||isBusy)dOW(.8,"spk");await W(45);}
+    while(liveOn&&(isBusy||isSpk||micMuted)&&sid===liveId){if(!lStr&&!micMuted&&srBlocked)await startMon(sid);if(isSpk||isBusy)dOW(.8,"spk");await W(35);}
     if(!liveOn||sid!==liveId)break;
-    const g=Date.now()-lastSpkEnd;if(Date.now()-bargeTs>=1200&&g<220)await W(220-g);
+    const g=Date.now()-lastSpkEnd;if(Date.now()-bargeTs>=1000&&g<150)await W(150-g);
     if(!liveOn||isBusy||isSpk||micMuted||sid!==liveId)continue;
     if(SR&&!srBlocked){
-      if(lStr){stopLStr();await W(180);}
+      if(lStr){stopLStr();await W(120);}
       setLiveState("listen","מקשיב...");let liveEl=null;
       const txt=await new Promise(rs=>{
         try{
           const r=new SR();lSR=r;r.lang="he-IL";r.interimResults=1;r.continuous=0;let dn=0,st=0,ft="",it="",sil=0;
           const fn=v=>{if(!dn){dn=1;clearTimeout(sil);lSR=null;rs(v);}};
-          r.onstart=()=>{st=1;dOW(.2,"idle");};setTimeout(()=>{if(!st&&!dn){try{r.abort();}catch{}fn("__VAD__");}},3800);
-          r.onresult=e=>{st=1;it="";dOW(.7,"usr");for(let i=e.resultIndex;i<e.results.length;i++){const p=e.results[i][0].transcript;if(e.results[i].isFinal)ft+=" "+p;else it+=p;}const cur=(ft+" "+it).trim();if(cur){$("liveSt").innerText=cur;if(!liveEl)liveEl=addMsg("u",cur,null,0);else{const sp=liveEl.querySelector("span");if(sp)sp.innerText=cur;$("chat").scrollTop=9e9;}clearTimeout(sil);sil=setTimeout(()=>{try{r.stop();}catch{}},1600);}};
+          r.onstart=()=>{st=1;dOW(.2,"idle");};setTimeout(()=>{if(!st&&!dn){try{r.abort();}catch{}fn("__VAD__");}},3200);
+          r.onresult=e=>{st=1;it="";dOW(.75,"usr");for(let i=e.resultIndex;i<e.results.length;i++){const p=e.results[i][0].transcript;if(e.results[i].isFinal)ft+=" "+p;else it+=p;}const cur=(ft+" "+it).trim();if(cur){$("liveSt").innerText=cur;if(!liveEl)liveEl=addMsg("u",cur,null,0);else{const sp=liveEl.querySelector("span");if(sp)sp.innerText=cur;$("chat").scrollTop=9e9;}clearTimeout(sil);sil=setTimeout(()=>{try{r.stop();}catch{}},1100);}};
           r.onerror=er=>fn(["network","not-allowed","service-not-allowed","audio-capture"].includes(er.error)?"__VAD__":"");
           r.onend=()=>fn((ft||it).trim());r.start();
         }catch{rs("__VAD__");}
@@ -633,29 +654,29 @@ async function sLL(sid){
       if(!liveOn||sid!==liveId){if(liveEl)liveEl.remove();break;}
       if(txt==="__VAD__"){if(liveEl)liveEl.remove();srBlocked=1;continue;}
       if(txt){srFails=0;$("liveSt").innerText="עונה...";await sendMsg(txt,liveEl);}
-      else{if(liveEl)liveEl.remove();srFails++;if(srFails>=3)srBlocked=1;await W(180);}
-    }else{if(!lStr&&!(await startMon(sid))){setLiveState("stop","אשר מיקרופון");await W(1200);continue;}await vad(sid);}
-    await W(25);
+      else{if(liveEl)liveEl.remove();srFails++;if(srFails>=3)srBlocked=1;await W(120);}
+    }else{if(!lStr&&!(await startMon(sid))){setLiveState("stop","אשר מיקרופון");await W(1e3);continue;}await vad(sid);}
+    await W(20);
   }
 }
 async function vad(sid){
-  if(!lStr)return W(200);
-  while(liveOn&&(isBusy||isSpk||micMuted)&&sid===liveId)await W(30);
+  if(!lStr)return W(160);
+  while(liveOn&&(isBusy||isSpk||micMuted)&&sid===liveId)await W(25);
   if(!liveOn||sid!==liveId)return;
   setLiveState("listen","מקשיב...");
   const bl=await new Promise(rs=>{
     const cs=[];lRec=new MediaRecorder(lStr);lRec.ondataavailable=e=>{if(e.data.size)cs.push(e.data);};
     lRec.onstop=()=>rs(new Blob(cs,{type:lRec.mimeType||"audio/webm"}));
-    const st=Date.now();let hd=(Date.now()-bargeTs<1200)?1:0,ss=null;lRec.start(100);
-    const sp=()=>{if(lRec?.state==="recording")lRec.stop();},ck=()=>{if(!liveOn||lStop||isBusy||isSpk||micMuted||lRec?.state!=="recording")return sp();if(lML>max(3.5,aNs*1.5)){hd=1;ss=null;$("liveSt").innerText="שומע...";}else if(hd){if(!ss)ss=Date.now();if(Date.now()-ss>550)return sp();}if(Date.now()-st>9e3)return sp();requestAnimationFrame(ck);};
+    const st=Date.now();let hd=(Date.now()-bargeTs<1000)?1:0,ss=null;lRec.start(80);
+    const sp=()=>{if(lRec?.state==="recording")lRec.stop();},ck=()=>{if(!liveOn||lStop||isBusy||isSpk||micMuted||lRec?.state!=="recording")return sp();if(lML>max(2.2,aNs*1.32)){hd=1;ss=null;$("liveSt").innerText="שומע...";}else if(hd){if(!ss)ss=Date.now();if(Date.now()-ss>420)return sp();}if(Date.now()-st>8500)return sp();requestAnimationFrame(ck);};
     ck();
   });
-  if(bl.size>900&&liveOn&&sid===liveId){$("liveSt").innerText="מתמלל...";const t=await trS(await nWav(bl),"");if(t&&liveOn&&sid===liveId){$("liveSt").innerText=t;await sendMsg(t);}}
+  if(bl.size>700&&liveOn&&sid===liveId){$("liveSt").innerText="מתמלל...";const t=await trS(await nWav(bl),"");if(t&&liveOn&&sid===liveId){$("liveSt").innerText=t;await sendMsg(t);}}
 }
 async function shrL(vo=null){$("plusPop").classList.remove("open");if(vo?.streamUrl){const f=await fUrlAny(vo.streamUrl);await shrBlob(f?.bl||null,`yaniv_${Date.now()}.mp4`,vo.streamUrl);return;}let bl=lastOut?.blob,tp=lastOut?.type;if(vo?.segments?.length){bl=await mVS(vo.segments,!!vo.audioBlob,vo.audioBlob||(vo.dialogue?await syV(vo.dialogue,selV):null));tp="video";}if(!bl)return T("אין תוצאה");await shrBlob(bl,`yaniv_${Date.now()}.${tp==="video"?"mp4":"png"}`);}
 
-D.addEventListener("click",e=>{if(!e.target.closest(".dock")&&!e.target.closest("#gemLiveBar")&&!e.target.closest(".pop")){["plusPop","starPop"].forEach(id=>$(id)?.classList.remove("open"));}});
-D.addEventListener("visibilitychange",()=>{if(D.hidden)saveChatState();else D.title="yaniv • Gemini Studio";});
+D.addEventListener("click",e=>{if(!e.target.closest(".dock")&&!e.target.closest("#liveBar")&&!e.target.closest(".pop")){["plusPop","starPop"].forEach(id=>$(id)?.classList.remove("open"));}});
+D.addEventListener("visibilitychange",()=>{if(D.hidden)saveChatState();else D.title="yaniv • AI Studio";});
 window.addEventListener("pagehide",saveChatState);
 window.addEventListener("DOMContentLoaded",async()=>{
   prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();
