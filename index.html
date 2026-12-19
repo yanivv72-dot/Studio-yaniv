@@ -476,10 +476,7 @@ function renderStudio(){
 }
 ```
 
-**סוף חלק 1.** שלח עכשיו **"תמשיך חלק 2"** ואשלח את **חלק 2** שמתחבר בדיוק מיד אחרי `renderStudio()`.הנה **חלק 2 מתוך 2**.
-הדבק אותו **בדיוק מתחת לסוף חלק 1** (מיד אחרי הסוגר `}` של הפונקציה `renderStudio()`) ושמור את הקובץ כ-`.html` (למשל `yaniv.html`):
-
-```javascript
+**סוף חלק 1.** שלח עכשיו **"תמשיך חלק 2"** ואשלח את **חלק 2** שמתחבר בדיוק מיד אחרי `renderStudio()`.```javascript
 /* ===== Pro Image Editor + SAM 2 ===== */
 const ED_DEF={exp:0,bri:0,con:0,hi:0,sh:0,wh:0,bl:0,sat:0,vib:0,tmp:0,tnt:0,shp:0,clr:0,vig:0,str:0,r90:0,fh:0,fv:0,crop:"free",lut:"none"};
 const ED_SL=[["exp","חשיפה",-50,50],["bri","בהירות",-50,50],["con","ניגודיות",-60,60],["hi","אזורים בהירים",-50,50],["sh","צללים",-50,50],["wh","לבנים",-50,50],["bl","שחורים",-50,50],["sat","רוויה",-100,100],["vib","Vibrance",-80,80],["tmp","טמפרטורה",-60,60],["tnt","גוון Tint",-60,60],["shp","חדות",0,100],["clr","Clarity",0,100],["vig","וינייט",0,100]];
@@ -532,7 +529,6 @@ function renderEdPanel(){
 }
 function edExport(){const off=ce("canvas");edRender(off,1);const mm=edExpFmt==="png"?"image/png":(edExpFmt==="webp"?"image/webp":"image/jpeg"),ex=edExpFmt==="jpeg"?"jpg":edExpFmt;off.toBlob(async bl=>{if(!bl)return;const fn=`yaniv_pro_${Date.now()}.${ex}`;await sLb("image",bl,fn);saveToPhone(bl,fn);},mm,edExpQ/100);}
 
-/* ===== Multi-Source Ingestion & Strict Chronological Sorting (Today -> Oldest) ===== */
 const PIPED=["https://pipedapi.kavin.rocks","https://pipedapi.leptons.xyz","https://pipedapi.nosebs.ru","https://pipedapi.adminforge.de","https://api.piped.private.coffee","https://pipedapi.darkness.services","https://api.piped.yt"];
 const INVID=["https://inv.nadeko.net","https://invidious.nerdvpn.de","https://yt.chocolatemoo53.com","https://invidious.tiekoetter.com","https://inv.thepixora.com","https://yewtu.be"];
 const fmtDur=s=>s&&isFinite(s)&&s>0?`${floor(s/60)}:${String(floor(s%60)).padStart(2,"0")}`:"מלא",fmtTm=s=>s&&isFinite(s)?`${floor(s/60)}:${String(floor(s%60)).padStart(2,"0")}`:"0:00";
@@ -723,7 +719,6 @@ async function handleWebImport(raw){
   b.append(im,ac);showI(0);
 }
 
-/* ===== Resilient AI Chat ===== */
 function hVC(um){const t=um.trim();if(/^(עצור|תפסיק|שקט|השתק|שתוק|שתקי|תשתוק|תשתקי)[\s!.?]*$/.test(t)){hStop();return 1;}if(/^(מצב ידני|חזור לכתיבה|כבה מיקרופון|עצור שיחה)[\s!.?]*$/.test(t)){if(liveOn)tLiv();return 1;}if(/^(?:החלף|שנה|עבור)\s+(?:את ה)?קול\s+ל/.test(t)){const m=[...cls,...V19].find(v=>t.includes(v.n));if(m){selVo(m,0);const a=`מעכשיו אני ${m.n} (${m.t}).`;addMsg("a",a);if(autoSpeak||liveOn)speak(a);return 1;}}return 0;}
 const OAI=[["groq","https://api.groq.com/openai/v1/chat/completions",["llama-3.3-70b-versatile","llama-3.1-8b-instant"],4e3],["cerebras","https://api.cerebras.ai/v1/chat/completions",["llama-3.3-70b","llama3.1-8b"],4e3],["sambanova","https://api.sambanova.ai/v1/chat/completions",["Meta-Llama-3.3-70B-Instruct"],4e3],["nvidia","https://integrate.api.nvidia.com/v1/chat/completions",["meta/llama-3.3-70b-instruct"],4500],["mistral","https://api.mistral.ai/v1/chat/completions",["mistral-small-latest"],4e3],["openrouter","https://openrouter.ai/api/v1/chat/completions",["meta-llama/llama-3.3-70b-instruct:free","openrouter/free"],4500],["together","https://api.together.xyz/v1/chat/completions",["meta-llama/Llama-3.3-70B-Instruct-Turbo"],4500],["deepinfra","https://api.deepinfra.com/v1/openai/chat/completions",["meta-llama/Llama-3.3-70B-Instruct"],4500],["hf","https://router.huggingface.co/v1/chat/completions",["meta-llama/Llama-3.3-70B-Instruct"],4500],["pollk","https://gen.pollinations.ai/v1/chat/completions",["openai","mistral"],4e3]];
 const cleanAI=t=>(t||"").replace(/<think>[\s\S]*?(?:<\/think>|$)/gi,"").replace(/<\|.*?\|>/g,"").trim(),expHeb=um=>/[\u0590-\u05FF]/.test(um)||!/[A-Za-z\u0600-\u06FF\u0400-\u04FF]/.test(um),badR=(t,hb=0)=>!t||t.length<1||/^\s*(<!doctype|<html|\{"error"|403 forbidden|401 unauthorized|402 payment|rate limit)/i.test(t)||(hb&&t.length>25&&!/[\u0590-\u05FF]/.test(t));
@@ -964,7 +959,6 @@ async function sendMsg(to=null,liveEl=null){
   await runStreamTurn(um);
 }
 
-/* ===== 100% Bug-Free Live Voice Mode & Init ===== */
 function dOW(lv,st){const cv=$("orbWave");if(!cv)return;const ctx=cv.getContext("2d"),w=cv.width,h=cv.height,t=Date.now()*.012;ctx.clearRect(0,0,w,h);const orb=$("gemOrb");if(orb){orb.classList.toggle("spk",st==="spk");orb.classList.toggle("usr",st==="usr");}const bars=15,bw=4,gap=(w-bars*bw)/(bars+1);ctx.fillStyle=st==="spk"?"#38bdf8":(st==="usr"?"#34d399":"#a78bfa");for(let i=0;i<bars;i++){const env=sin((i/(bars-1))*PI),amp=st==="spk"?(.38+.62*abs(sin(t*1.5+i*.65))):max(.12,lv*(.55+.45*abs(sin(t+i*.8)))),bh=max(4,round(amp*env*(h-6))),x=gap+i*(bw+gap),y=(h-bh)/2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,bw,bh,3);else ctx.rect(x,y,bw,bh);ctx.fill();}}
 function startOrbLoop(){if(window._orbLoop)return;const tick=()=>{if(!liveOn){window._orbLoop=0;return;}if(!lStr){const t=Date.now()*.005;dOW(isSpk?.75:(isBusy?.45:(.16+.1*abs(sin(t)))),isSpk?"spk":(isBusy?"spk":"idle"));}window._orbLoop=requestAnimationFrame(tick);};window._orbLoop=requestAnimationFrame(tick);}
 function setLiveState(st,msg=""){const b=$("liveBadge"),s=$("liveSt");if(b){b.className="lbadge"+(st==="speak"?" spk":(st==="stop"?" stp":""));b.innerText=st==="speak"?"🔵 מדבר ברצף":(st==="stop"?"🟠 הופסק":"🟢 מקשיב");}if(s&&msg)s.innerText=msg;}
