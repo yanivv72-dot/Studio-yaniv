@@ -611,8 +611,7 @@ function edRender(targetCv=null,forExp=0){
   const sw=edAdj.r90%180!==0;cv.width=sw?h:w;cv.height=sw?w:h;ctx.clearRect(0,0,cv.width,cv.height);
   ctx.save();ctx.translate(cv.width/2,cv.height/2);ctx.rotate(((edAdj.r90+edAdj.str)*PI)/180);ctx.scale(edAdj.fh?-1:1,edAdj.fv?-1:1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
   const id=ctx.getImageData(0,0,cv.width,cv.height),d=id.data,em=pow(2,edAdj.exp/50),bo=edAdj.bri*1.4,cf=(259*(edAdj.con+255))/(255*(259-edAdj.con))*(1+edAdj.clr/220),sm=1+edAdj.sat/100,vm=edAdj.vib/100;
-  for(let i=0;i<d.length;i+=4){
-להלן המשך הקוד בדיוק מהנקודה שבה עצרנו (מתוך הפונקציה `edRender` ועד סוף המסמך):
+  for(let i=0;i<d.length;i+=4){להלן המשך הקוד בדיוק מהנקודה שבה עצרנו (מתוך הפונקציה `edRender` ועד סוף המסמך):
 
 ```javascript
     if(d[i+3]===0)continue;
@@ -1271,3 +1270,5 @@ window.addEventListener("DOMContentLoaded",async()=>{
 </script>
 </body>
 </html>
+
+
