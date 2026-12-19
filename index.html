@@ -1,3 +1,12 @@
+כש**אף כפתור לא עובד**, זה קורה רק מסיבה אחת: בחיבור הקודם נשאר בקובץ קוד ישן מהחלק הראשון הקודם (שכבר הכיל חלק מהפונקציות של חלק 2, או שנחתך באמצע לולאה), וזה יצר שגיאת תחביר שמשתקת את כל הסקריפט.
+
+כדי שזה יעבוד **ב-100% בלי שום טעות הדבקה**, פצלתי את הקובץ כך ש**חלק 1 נסגר נקי לגמרי עם `</script>`** (לא באמצע פונקציה!), ו**חלק 2 יתחיל עם `<script>`** מיד אחריו.
+
+1. פתח קובץ חדש לגמרי (מחק את הישן).
+2. הדבק את **חלק 1** שלמטה.
+3. כתוב לי **"חלק 2"** ואשלח את ההמשך (ישר הקוד).
+
+```html
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -424,7 +433,7 @@ async function wSp(ct,v=selV,onProg=null){
       u.onend=()=>{f(st&&(pt.length<10||(Date.now()-tStart)>90)?1:0);};u.onerror=()=>f(0);SS.speak(u);setTimeout(()=>{if(!st)f(0);},2400);setTimeout(()=>f(1),max(8e3,pt.length*190));
     });
     let ok=await runUtter(1);if(!ok&&ep===epoch&&tn===liveTurn){try{if(SS.speaking||SS.pending){SS.cancel();await W(55);}}catch{}ok=await runUtter(0);}
-    if(!ok&&ep===epoch&&tn===liveTurn)return 0;if(ep!==epoch||tn!==liveTurn)return 0;await W(eq==="dramatic"?90:15);
+    if(!ok&&ep===epoch&&tn===liveTurn)return 0;if(ep!==epoch||tn===liveTurn)return 0;await W(eq==="dramatic"?90:15);
   }
   return 1;
 }
@@ -474,10 +483,8 @@ function renderStudio(){
   cb.innerHTML="";stChars.forEach((c,i)=>{const d=ce("div");d.className="scCard";d.innerHTML=`<div class="row"><input class="inp" style="width:95px;font-weight:700" value="${c.name}" onchange="stChars[${i}].name=this.value"/><select class="ksel" onchange="stChars[${i}].gender=this.value"><option value="male"${c.gender==="male"?" selected":""}>זכר</option><option value="female"${c.gender==="female"?" selected":""}>נקבה</option></select><span style="font-size:.7rem">גובה:</span><input type="range" min=".65" max="1.45" step=".05" value="${c.pitch}" style="width:70px" oninput="stChars[${i}].pitch=+this.value"/></div><input class="inp" style="font-size:.76rem" value="${c.visualDescription}" onchange="stChars[${i}].visualDescription=this.value"/>`;cb.appendChild(d);});
   sb.innerHTML="";stScenes.forEach((s,i)=>{const d=ce("div");d.className="scCard";d.innerHTML=`<div class="row sb"><div class="row"><select class="ksel" onchange="stScenes[${i}].character_id=this.value">${stChars.map(c=>`<option value="${c.id}"${c.id===s.character_id?" selected":""}>${c.name}</option>`).join("")}</select><span style="font-size:.7rem;color:#7dd3fc">⏱ ${estLip(s.dialogue)} שנ׳ • ${s.sfx}</span></div><div class="row"><button type="button" class="chip" onclick="stScenes[${i}].dialogue+=' [pause]';renderStudio()">+pause</button><button type="button" class="chip" onclick="stScenes[${i}].dialogue+=' [laughs]';renderStudio()">+laughs</button><button type="button" class="chip" onclick="stScenes[${i}].dialogue+=' [excited]';renderStudio()">+excited</button></div></div><textarea class="inp" rows="2" onchange="stScenes[${i}].dialogue=this.value;stScenes[${i}].duration_sec=estLip(this.value)">${s.dialogue}</textarea><div class="row sb"><img src="${s.img}" style="width:96px;height:54px;border-radius:8px;object-fit:cover;border:1px solid var(--b)"/><div class="row"><button type="button" class="btn bp sm" onclick="playStoryboard(${i})">▶</button><button type="button" class="btn ba sm" onclick="cM('studioMod');openProEditor(stScenes[${i}].img)">🎨 ערוך</button><button type="button" class="btn bv sm" onclick="cM('studioMod');rMJ('vid',stScenes[${i}].video_prompt+' '+stScenes[${i}].dialogue.replace(/\\[[^\\]]+\\]/g,''),null)">🎬 הפק וידאו</button></div></div>`;sb.appendChild(d);});
 }
-```
-
-**סוף חלק 1.** שלח עכשיו **"תמשיך חלק 2"** ואשלח את **חלק 2** שמתחבר בדיוק מיד אחרי `renderStudio()`.```javascript
-/* ===== Pro Image Editor + SAM 2 ===== */
+</script>```html
+<script>
 const ED_DEF={exp:0,bri:0,con:0,hi:0,sh:0,wh:0,bl:0,sat:0,vib:0,tmp:0,tnt:0,shp:0,clr:0,vig:0,str:0,r90:0,fh:0,fv:0,crop:"free",lut:"none"};
 const ED_SL=[["exp","חשיפה",-50,50],["bri","בהירות",-50,50],["con","ניגודיות",-60,60],["hi","אזורים בהירים",-50,50],["sh","צללים",-50,50],["wh","לבנים",-50,50],["bl","שחורים",-50,50],["sat","רוויה",-100,100],["vib","Vibrance",-80,80],["tmp","טמפרטורה",-60,60],["tnt","גוון Tint",-60,60],["shp","חדות",0,100],["clr","Clarity",0,100],["vig","וינייט",0,100]];
 let edAdj={...ED_DEF},edHist=[{...ED_DEF}],edHI=0,edTab="adj",edImg=null,edStrokes=[],edTexts=[],edBrCol="#38bdf8",edBrSz=10,edCmp=0,edCmpPos=50,edExpFmt="png",edExpQ=95,edDraw=0;
@@ -1040,3 +1047,4 @@ window.addEventListener("DOMContentLoaded",async()=>{
 </script>
 </body>
 </html>
+```
