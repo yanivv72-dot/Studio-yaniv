@@ -14,7 +14,7 @@ button,label,a,input,select,textarea,.pill,.btn,.cbtn,.chip,.vo,.cattab,.qchip{t
 .scroll-container{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app{max-width:740px;width:100%;height:var(--vvh,100dvh);min-height:0;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(249,250,253,.97));backdrop-filter:blur(24px);border-inline:1px solid var(--b);box-shadow:0 12px 50px rgba(15,23,42,.08)}
 .vhid{position:fixed;top:-150px;left:-150px;width:1px;height:1px;opacity:0;pointer-events:none}
-header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;z-index:30}
+header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;z-index:40}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;color:var(--t)}.btxt{color:#0f172a;letter-spacing:-.02em}.bsub{font-size:.66rem;color:var(--m);font-weight:700;display:block;line-height:1}
 .expertStrip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;background:linear-gradient(90deg,#f8faff,#f3f6fc,#f5fbf9);border-bottom:1px solid var(--b);font-size:.75rem;color:var(--t);flex-shrink:0;cursor:pointer}.expertStrip b{color:#0369a1}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.f1{flex:1;min-width:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.col{display:flex;flex-direction:column;gap:8px}.sb{justify-content:space-between}
@@ -22,7 +22,9 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
 .pill{border-radius:99px;padding:5px 10px;font-size:.72rem;white-space:nowrap}.pill:active,.btn:active,.cbtn:active{transform:scale(.94)}.pill.on{background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border-color:#10b981;color:#065f46}.pill.muted{background:#fff1f2;border-color:#fda4af;color:#9f1239}
 .btn{border-radius:13px;padding:9px 12px;font-size:.81rem}.btn:disabled{opacity:.45;cursor:not-allowed}.bp{background:linear-gradient(135deg,#059669,#10b981);border-color:#059669;color:#fff}.bv{background:linear-gradient(135deg,#6d28d9,#0284c7);border-color:#6d28d9;color:#fff}.ba{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#0284c7;color:#fff}.bw{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:#d97706;color:#0f172a}.bd{background:#fff1f2;border-color:#fda4af;color:#be123c}.sm{padding:5px 9px;font-size:.71rem}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 6px rgba(16,185,129,.6)}
-#keyBar,#selBar{background:#fafbfd;border-bottom:1px solid var(--b);padding:10px 12px;display:none;flex-direction:column;gap:8px;flex-shrink:0;z-index:25}#keyBar{max-height:74vh;overflow-y:auto}#keyBar.open{display:flex}#selBar{background:#eff6ff;border-color:#93c5fd;flex-direction:row;justify-content:space-between}#selBar.on{display:flex}
+#keyBar,#selBar{background:#fafbfd;border-bottom:1px solid var(--b);padding:10px 12px;display:none;flex-direction:column;gap:8px;flex-shrink:0;z-index:35}#keyBar{max-height:72vh;overflow-y:auto;position:relative}#keyBar.open{display:flex}#selBar{background:#eff6ff;border-color:#93c5fd;flex-direction:row;justify-content:space-between}#selBar.on{display:flex}
+.srvStickyClose{position:sticky;top:-10px;z-index:5;background:rgba(250,251,253,.96);backdrop-filter:blur(8px);padding:4px 0 8px;margin:-4px 0 2px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.roleGuide{background:#f1f5f9;border:1px solid var(--b);border-radius:12px;padding:8px 10px;font-size:.7rem;line-height:1.5;color:var(--t)}
 .hubTop{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:800;color:var(--t);gap:6px;flex-wrap:wrap}.hubBadge{font-size:.66rem;padding:2px 9px;border-radius:99px;background:#e0f2fe;border:1px solid #7dd3fc;color:#0369a1;font-weight:700}
 .hcard{background:#ffffff;border:1px solid var(--b);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 8px rgba(15,23,42,.04)}.ht{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:800;color:var(--t)}.hs{font-size:.66rem;font-weight:700}.hbar{height:4px;border-radius:99px;background:#e2e8f0;overflow:hidden}.hbar i{display:block;height:100%;background:linear-gradient(90deg,#6d28d9,#0284c7,#10b981);transition:width .3s}.hl{font-size:.62rem;color:var(--m)}
 .cfBox{background:linear-gradient(155deg,#fffbeb,#ffffff);border:1px solid #fcd34d;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:6px}
@@ -67,13 +69,28 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
     <button type="button" id="vPill" class="pill" onclick="oM('vMod')">🎙️ קול ▾</button>
     <button type="button" id="ttsTogBtn" class="pill on" onclick="tAutoSpeak()">🔊</button>
     <button type="button" class="pill" onclick="oM('delOptMod')">🗑️</button>
-    <button type="button" class="pill" onclick="tSrv()"><span class="sdot" id="hdrDot"></span><span>שרתים</span></button>
+    <button type="button" id="srvTogBtn" class="pill" onclick="tSrv()"><span class="sdot" id="hdrDot"></span><span id="srvTogTxt">שרתים</span></button>
   </div>
 </header>
 <div id="expertStrip" class="expertStrip" onclick="oM('vMod')"><span id="expertTxt" class="ell">🩺 <b>איתן</b> • דיאטן קליני, כושר ורפואה</span><span style="color:#0284c7;font-weight:800">החלף / שיבוט ▾</span></div>
 <div id="selBar"><span id="selCnt" style="font-size:.78rem;color:#0369a1;font-weight:700">בחר</span><div class="row"><button type="button" class="btn sm" onclick="selAll()">☑️ הכל</button><button type="button" class="btn bd sm" onclick="delSelected()">🗑️</button><button type="button" class="btn bd sm" onclick="clrAllClean()">🧹 הכל</button><button type="button" class="btn sm" onclick="xSel()">ביטול</button></div></div>
 <div id="keyBar" class="scroll-container">
-  <div class="hubTop"><span>🌐 ספקים ורוטציית מפתחות</span><div class="row"><span id="hubTot" class="hubBadge">מוכן</span><button type="button" class="btn bp sm" onclick="reqAllPerms()">🛡️ הרשאות</button><button type="button" class="btn bv sm" onclick="healAllServers(1)">⚡ אפס רוטציה</button></div></div>
+  <div class="srvStickyClose">
+    <strong style="font-size:.8rem">🌐 ספקים, שרתים ורוטציה</strong>
+    <div class="row">
+      <button type="button" class="btn bp sm" onclick="reqAllPerms()">🛡️ הרשאות</button>
+      <button type="button" class="btn bv sm" onclick="healAllServers(1)">⚡ אפס רוטציה</button>
+      <button type="button" class="btn bd sm" onclick="closeSrv()">✕ סגור שרתים</button>
+    </div>
+  </div>
+  <div class="roleGuide">
+    <b>מה נכנס לאן:</b> בשדות המפתחות למטה בוחרים ספק ומדביקים מפתח (לא שם מודל).
+    • <b>עריכת תמונה:</b> Gemini / HuggingFace (`FLUX.1-Kontext-Dev`, `Qwen-Image-Edit`)
+    • <b>מחולל וידאו:</b> <code>Lightricks/ltx-video-distilled</code> או <code>Wan-AI/Wan2.1-I2V-14B-480P</code>
+    • <b>עריכת וידאו:</b> <code>Wan-AI/Wan2.1-V2V-14B</code> (או <code>Fal.ai</code>)
+    • <b>קול ושיבוט:</b> הקלטה/ייבוא ב-🎙️ קול (מקומי) + <code>ElevenLabs</code> / <code>Gemini</code>.
+  </div>
+  <div class="hubTop"><span>סטטוס ספקים</span><span id="hubTot" class="hubBadge">מוכן</span></div>
   <div id="permSt" style="font-size:.69rem;color:var(--m)"></div>
   <div class="g2" id="srvHub"></div>
   <div class="cfBox">
@@ -85,8 +102,8 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
     <div class="row sb"><span style="font-size:.65rem;color:var(--m)">נשמרים ונקראים יחד אוטומטית ברוטציה</span><div class="row"><button type="button" class="btn bp sm" onclick="saveCf()">🔒 שמור Cloudflare</button><button type="button" class="btn bd sm" onclick="clrCf()">🗑️</button></div></div>
   </div>
   <div class="vidBox">
-    <div class="row sb"><strong style="font-size:.76rem;color:#0369a1">🎬 Space / Endpoint מותאם אישית לווידאו (Gradio / ComfyUI)</strong><span id="vidSpaceBadge" class="hubBadge">ברירת מחדל</span></div>
-    <input id="vidSpaceIn" class="inp" autocomplete="off" placeholder="למשל: Lightricks/ltx-video-distilled או https://...hf.space"/>
+    <div class="row sb"><strong style="font-size:.76rem;color:#0369a1">🎬 Space / Endpoint מותאם אישית לווידאו (יצירה ועריכה)</strong><span id="vidSpaceBadge" class="hubBadge">ברירת מחדל</span></div>
+    <input id="vidSpaceIn" class="inp" autocomplete="off" placeholder="למשל: Lightricks/ltx-video-distilled או Wan-AI/Wan2.1-V2V-14B"/>
     <div class="row sb"><span style="font-size:.65rem;color:var(--m)">משמש לעדיפות ראשונה ביצירה ועריכת וידאו</span><div class="row"><button type="button" class="btn ba sm" onclick="saveVidSpace()">💾 שמור</button><button type="button" class="btn bd sm" onclick="clrVidSpace()">🗑️</button></div></div>
   </div>
   <div style="font-size:.73rem;color:#0369a1;font-weight:800">🔐 מפתחות API (אפשר להכניס כמה מפתחות מופרדים בפסיק בכל שורה)</div>
@@ -201,7 +218,7 @@ const updChatTA=()=>{const c=$("chat");if(c)c.style.touchAction="pan-y";};
 if(window.visualViewport){const onVV=()=>{D.documentElement.style.setProperty("--vvh",window.visualViewport.height+"px");if(D.activeElement?.matches("input,textarea"))setTimeout(()=>{D.activeElement?.scrollIntoView?.({block:"nearest"});},60);const c=$("chat");if(c&&c.scrollHeight-c.scrollTop-c.clientHeight<120)c.scrollTop=9e9;};window.visualViewport.addEventListener("resize",onVV);onVV();}
 (function(){let sy0=0,sx0=0;window.addEventListener("touchstart",e=>{if(e.touches.length===1){sx0=e.touches[0].clientX;sy0=e.touches[0].clientY;}},{passive:true});window.addEventListener("touchmove",e=>{if(e.touches.length!==1||D.activeElement?.matches("input,textarea"))return;const cy=e.touches[0].clientY,cx=e.touches[0].clientX,sc=e.target.closest(".scroll-container,.catbar");if(sc?.classList.contains("catbar")){if(abs(cy-sy0)>=abs(cx-sx0)&&e.cancelable)e.preventDefault();return;}if(sc)return;if(e.cancelable&&abs(cy-sy0)>4)e.preventDefault();},{passive:false});})();
 
-/* ===== Clean Provider Registry & Multi-Key Rotation Engine (No Cerebras) ===== */
+/* ===== Clean Provider Registry & Multi-Key Rotation Engine ===== */
 const PROVIDERS={
   gemini:{name:"Google Gemini",opt:0,type:"gemini",models:["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-3-flash-preview"],vis:"gemini-2.5-flash"},
   groq:{name:"Groq",opt:0,type:"oai",url:"https://api.groq.com/openai/v1/chat/completions",models:["llama-3.3-70b-versatile","llama-3.1-8b-instant"],vis:"meta-llama/llama-4-scout-17b-16e-instruct"},
@@ -327,7 +344,13 @@ function rHub(){
   if(dot)dot.style.background=bsy?"#0284c7":(totKeys?"#10b981":"#d97706");
   el.innerHTML=["chat","media","tts"].map(k=>{const d=SRV.doms[k],cl=d.busy?"#0284c7":"#10b981";return`<div class="hcard"><div class="ht"><span>${esc(d.lbl)}</span><span class="sdot" style="background:${cl}"></span></div><div class="hs" style="color:${cl}">${esc(d.busy?`🔵 ${d.act}`:`🟢 ${d.lastSrv||"מוכן"}`)}</div><div class="hbar"><i style="width:${d.pct}%"></i></div><div class="hl ell">${esc(d.cur)}</div></div>`;}).join("");
 }
-function tSrv(){const kb=$("keyBar");kb.classList.toggle("open");if(kb.classList.contains("open")){rHub();rKeySlots();updPerms();}}
+function syncSrvBtn(){
+  const open=$("keyBar")?.classList.contains("open");
+  $("srvTogBtn")?.classList.toggle("on",!!open);
+  if($("srvTogTxt"))$("srvTogTxt").innerText=open?"סגור ✕":"שרתים";
+}
+function closeSrv(){$("keyBar")?.classList.remove("open");syncSrvBtn();}
+function tSrv(){const kb=$("keyBar");kb.classList.toggle("open");syncSrvBtn();if(kb.classList.contains("open")){rHub();rKeySlots();updPerms();}}
 function healAllServers(man=0){sC={};kC={};_gC={};syncKeys();rHub();if(man)T("⚡ הרוטציה אופסה — כל המפתחות זמינים");}
 function pruneExpiredCooldowns(){const now=Date.now();let ch=0;Object.keys(kC).forEach(k=>{if(kC[k]<=now){delete kC[k];ch=1;}});Object.keys(sC).forEach(k=>{if(sC[k]<=now){delete sC[k];ch=1;}});if(ch)rHub();}
 async function autoHealIfAllCooling(){pruneExpiredCooldowns();const activeProvs=CHAT_ORDER.filter(p=>(kL[p]||[]).length>0);if(!activeProvs.length)return false;if(!activeProvs.every(p=>gKS(p).every(sl=>isKC(p,sl.idx))))return false;if(Date.now()-lastAutoHealTs<15e3)return false;lastAutoHealTs=Date.now();healAllServers(0);return true;}
@@ -426,7 +449,7 @@ async function callGr(sp,bL,ms=14e3,rawT=0,pL=0,check=async()=>1){
   }catch{}throw 0;
 }
 async function gGC(){if(window._grMod)return window._grMod;if(grCdnDead)return null;for(const u of["https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js","https://esm.sh/@gradio/client"]){try{const m=await Promise.race([import(u),W(2800).then(()=>null)]);if(m?.Client){window._grMod=m;return m;}}catch{}}grCdnDead=1;return null;}
-async function grRun(sps,opt){const{file,fn="s.wav",onArgs,ms=18e3,rawT=0,pL=0,okCb=()=>1,epFilter=()=>1,psFilter=()=>1,check=async()=>1,hubCh="",actLbl=""}=opt,mod=await gGC(),sl=gKS("hf").find(s=>!isKC("hf",s.idx)),fObj=file?new File([file],fn,{type:file.type||(fn.endsWith("mp4")?"video/mp4":(fn.endsWith("wav")?"audio/wav":"image/jpeg"))}):null;if(mod)for(const sp of sps){if(!okCb()||isCool(sp))continue;const sn=sp.split("/").pop()||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const app=await Promise.race([mod.Client.connect(spU(sp),sl?{token:sl.key,hf_token:sl.key}:{}),W(4500).then(()=>{throw 0;})]),api=await app.view_api(),bu=spU(sp);for(const[epN,ep]of[...Object.entries(api?.named_endpoints||{}),...Object.entries(api?.unnamed_endpoints||{})]){if(!epFilter(epN,api))continue;const ps=ep?.parameters||[];if(!psFilter(ps,api))continue;const res=await Promise.race([app.predict(/^\d+$/.test(epN)?+epN:epN,onArgs(ps,fObj?mod.handle_file(fObj):null)),W(ms).then(()=>null)]);if(rawT&&res?.data?.[0]){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return res.data[0];}for(const it of grAll(res?.data,pL,[])){let fu=it?.url||(it?.path?`${bu}/gradio_api/file=${it.path}`:null);if(fu?.startsWith("/"))fu=bu+fu;if(!fu)continue;const bl=await(await fto(fu,sl?{headers:{Authorization:`Bearer ${sl.key}`}}:{},12e3)).blob();if(bl?.size>600&&await check(bl)){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}}mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}for(const sp of sps){if(!okCb())break;if(isCool(sp))continue;const sn=sp.split("/").pop()||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const bl=await callGr(sp,async(u,p,eps)=>{const l=[],up=file?await grUp(u,p,file,fn):null;for(const[ep,e]of eps){if(!epFilter(ep))continue;const ps=e.parameters||[];if(psFilter(ps))l.push({ep,args:onArgs(ps,up)});}return l;},ms,rawT,pL,check);if(bl){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}return null;}
+async function grRun(sps,opt){const{file,fn="s.wav",onArgs,ms=18e3,rawT=0,pL=0,okCb=()=>1,epFilter=()=>1,psFilter=()=>1,check=async()=>1,hubCh="",actLbl=""}=opt,mod=await gGC(),sl=gKS("hf").find(s=>!isKC("hf",s.idx)),fObj=file?new File([file],fn,{type:file.type||(fn.endsWith("mp4")?"video/mp4":(fn.endsWith("wav")?"audio/wav":"image/jpeg"))}):null;if(mod)for(const sp of sps){if(!okCb()||isCool(sp))continue;const sn=sp.split("/").pop()||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const app=await Promise.race([mod.Client.connect(spU(sp),sl?{token:sl.key,hf_token:sl.key}:{}),W(4500).then(()=>{throw 0;})]),api=await app.view_api(),bu=spU(sp);for(const[epN,ep]of[...Object.entries(api?.named_endpoints||{}),...Object.entries(api?.unnamed_endpoints||{})]){if(!epFilter(epN,api))continue;const ps=ep?.parameters||[];if(!psFilter(ps,api))continue;const res=await Promise.race([app.predict(/^\d+$/.test(epN)?+epN:epN,onArgs(ps,fObj?mod.handle_file(fObj):null)),W(ms).then(()=>null)]);if(rawT&&res?.data?.[0]){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return res.data[0];}for(const it of grAll(res?.data,pL,[])){let fu=it?.url||(it?.path?`${bu}/gradio_api/file=${it.path}`:null);if(fu?.startsWith("/"))fu=bu+fu;if(!fu)continue;const bl=await(await fto(fu,sl?{headers:{Authorization:`Bearer ${sl.key}`}}:{},12e3)).blob();if(bl?.size>600&&await check(bl)){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}}mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}for(const sp of sps){if(!okCb())break;if(isCool(sp))continue;const sn=sp.split("/").pop()||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const bl=await callGr(sp,async(u,p,eps)=>{const l=[],up=file?await grUp(u,p,file,fn):null;for(const[ep,e]of eps){if(!epFilter(ep))continue;const ps=e.parameters||[];if(psFilter(ps))l.push({ep,args:onArgs(ps,up)});}return l;},ms,rawT,pL,check);if(bl){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}return null;}
 
 const PRX=[u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,u=>`https://corsproxy.io/?${encodeURIComponent(u)}`];
 async function fUrlAny(u,ms=2500){try{return await Promise.any([u,...PRX.map(fn=>fn(u))].map(async x=>{const r=await fto(x,{referrerPolicy:"no-referrer"},ms);if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<=250)throw 0;return{bl,ct:(r.headers.get("content-type")||bl.type||"").toLowerCase()};}));}catch{return null;}}
@@ -894,7 +917,7 @@ D.addEventListener("visibilitychange",()=>{if(D.hidden)saveChatState();else{D.ti
 window.addEventListener("pagehide",saveChatState);
 setInterval(pruneExpiredCooldowns,3e5);
 window.addEventListener("DOMContentLoaded",async()=>{
-  prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();
+  prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();syncSrvBtn();
   try{await initDB();await lCl();}catch{}
   const sv=lg("y_vid"),all=[...cls,...V19];selV=(sv&&all.find(x=>x.id===sv))||V19[0];
   uVP();rVs();rHub();
