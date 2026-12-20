@@ -72,7 +72,7 @@ header{padding:10px 12px;background:linear-gradient(90deg,rgba(7,12,28,.98),rgba
 <div id="expertStrip" class="expertStrip" onclick="oM('vMod')"><span id="expertTxt" class="ell">🩺 <b>איתן</b> • דיאטן קליני, כושר ורפואה</span><span style="color:#7dd3fc;font-weight:800">החלף / שיבוט ▾</span></div>
 <div id="selBar"><span id="selCnt" style="font-size:.78rem;color:var(--a);font-weight:700">בחר</span><div class="row"><button type="button" class="btn sm" onclick="selAll()">☑️ הכל</button><button type="button" class="btn bd sm" onclick="delSelected()">🗑️</button><button type="button" class="btn bd sm" onclick="clrAllClean()">🧹 הכל</button><button type="button" class="btn sm" onclick="xSel()">ביטול</button></div></div>
 <div id="keyBar" class="scroll-container">
-  <div class="hubTop"><span>🌐 ספקים ורוטציית מפתחות</span><div class="row"><span id="hubTot" class="hubBadge">מוכן</span><button type="button" class="btn bp sm" onclick="reqAllPerms()">🛡️ הרשאות</button><button type="button" class="btn bv sm" onclick="healAllServers(1)">⚡ אפס רוטציה</button></div></div>
+  <div class="hubTop"><span>🌐 ספקים ורוטציית מפתחות (אוטומטי)</span><div class="row"><span id="hubTot" class="hubBadge">מוכן</span><button type="button" class="btn bp sm" onclick="reqAllPerms()">🛡️ הרשאות</button><button type="button" class="btn bv sm" onclick="healAllServers(1)">⚡ אפס רוטציה</button></div></div>
   <div id="permSt" style="font-size:.69rem;color:#94a3b8"></div>
   <div class="g2" id="srvHub"></div>
   <div class="cfBox">
@@ -166,7 +166,7 @@ v_guy|גיא|קול צועק|מיוחדים|📢|Fenrir|14|18|1.06|.90|m|shout|�
 v_lia|ליה|קול לוחש|מיוחדים|🤫|Vindemiatrix|8|-18|.92|1.02|f|whisper|קול לוחש חרישי|ששש... תתקרב רגע... אני ליה... לוחשת לך סוד...|דברי בלחש חרישי ועדין`.split("\n").map(r=>{const[id,n,t,cat,ic,gv,ep,er,sp,mShift,g,eq,desc,pt,c]=r.split("|");return{id,n,t,cat,ic,gv,ep:+ep,er:+er,sp:+sp,mShift:+mShift,g,eq,desc,pt,cmd:`${c} בלשון ${g==="f"?"נקבה":"זכר"}.`,cl:0};});
 const EQ={deep:["lowshelf",145,8,"peaking",650,-3,"lowpass",3600,0,.98],crisp:["highpass",120,0,"peaking",2900,5.5,"highshelf",6200,3,1],soft:["lowshelf",210,3.5,"allpass",0,0,"lowpass",4100,0,.78],quiet:["highpass",140,0,"peaking",1200,-4,"lowpass",3600,0,.42],dramatic:["lowshelf",180,6.5,"peaking",2300,5,"lowpass",6800,0,1.06],tough:["lowshelf",185,6,"peaking",1700,6.5,"lowpass",5000,0,1.08],pish:["highpass",320,0,"peaking",1380,9.5,"lowpass",4000,0,1.04],bright:["highshelf",2600,5,"peaking",3800,3,"allpass",0,0,1.02],shout:["highpass",180,0,"peaking",1850,8.5,"highshelf",3200,5,1.45],whisper:["highpass",420,0,"peaking",2200,3,"lowpass",3300,0,.38]};
 
-let curCat="all",cls=[],selV=V19[0],kS=jp(lg("y_kslots"),"[]"),kL={},akI=jp(lg("y_kidx"),"{}"),kC={},hist=jp(lg("y_hist"),"[]"),att=null,db=null,clE=null,_gC={},clB=0,actx=null,curA=null,curSrc=null,curR=null,wsR=null,isSpk=0,isBusy=0,epoch=0,liveOn=0,liveId=0,liveTurn=0,bargeTs=0,monStartTs=0,spkStartTs=0,micMuted=0,eC={},lStr=null,lRec=null,lSR=null,lStop=0,srBlocked=0,ctxTarget=null,selMode=0,sC={},chatSeq=0,aNs=2.2,turnAc=null,lML=0,lastGood=lg("y_lg")||"",activeWb=null,lastSpkEnd=0,logoPng="",camStr=null,camFacing="environment",rStr=null,rMr=null,rCs=[],rBlob=null,rSec=0,rIv=null,rCtx=null,rAn=null,rAu=null,ssUnlocked=0,audUnlocked=0,autoSpeak=lg("y_as")!=="0",grCdnDead=0,chatRecs=[];
+let curCat="all",cls=[],selV=V19[0],kS=jp(lg("y_kslots"),"[]"),kL={},akI=jp(lg("y_kidx"),"{}"),kC={},hist=jp(lg("y_hist"),"[]"),att=null,db=null,clE=null,_gC={},clB=0,actx=null,curA=null,curSrc=null,curR=null,wsR=null,isSpk=0,isBusy=0,epoch=0,liveOn=0,liveId=0,liveTurn=0,bargeTs=0,monStartTs=0,spkStartTs=0,micMuted=0,eC={},lStr=null,lRec=null,lSR=null,lStop=0,srBlocked=0,ctxTarget=null,selMode=0,sC={},chatSeq=0,aNs=2.2,turnAc=null,lML=0,lastGood=lg("y_lg")||"",activeWb=null,lastSpkEnd=0,logoPng="",camStr=null,camFacing="environment",rStr=null,rMr=null,rCs=[],rBlob=null,rSec=0,rIv=null,rCtx=null,rAn=null,rAu=null,ssUnlocked=0,audUnlocked=0,autoSpeak=lg("y_as")!=="0",grCdnDead=0,chatRecs=[],lastAutoHealTs=0;
 if(lastGood==="cerebras"){lastGood="";L.removeItem("y_lg");}
 if(akI&&typeof akI==="object")delete akI.cerebras;
 window._utts=[];const audEl=new Audio();audEl.playsInline=true;
@@ -309,6 +309,18 @@ function rHub(){
 }
 function tSrv(){const kb=$("keyBar");kb.classList.toggle("open");if(kb.classList.contains("open")){rHub();rKeySlots();updPerms();}}
 function healAllServers(man=0){sC={};kC={};_gC={};syncKeys();rHub();if(man)T("⚡ הרוטציה אופסה — כל המפתחות זמינים");}
+function pruneExpiredCooldowns(){const now=Date.now();let ch=0;Object.keys(kC).forEach(k=>{if(kC[k]<=now){delete kC[k];ch=1;}});Object.keys(sC).forEach(k=>{if(sC[k]<=now){delete sC[k];ch=1;}});if(ch)rHub();}
+async function autoHealIfAllCooling(){
+  pruneExpiredCooldowns();
+  const activeProvs=CHAT_ORDER.filter(p=>(kL[p]||[]).length>0);
+  if(!activeProvs.length)return false;
+  const allCooling=activeProvs.every(p=>gKS(p).every(sl=>isKC(p,sl.idx)));
+  if(!allCooling)return false;
+  if(Date.now()-lastAutoHealTs<15e3)return false;
+  lastAutoHealTs=Date.now();
+  healAllServers(0);
+  return true;
+}
 
 const isCool=i=>(sC[i]||0)>Date.now(),mFail=(i,ms=15e3)=>{sC[i]=Date.now()+ms;},mOk=i=>{delete sC[i];if(i!=="cerebras"){lastGood=i;ls("y_lg",i);}},gKS=p=>(kL[p]||[]).map((e,idx)=>({idx,key:e.key,acc:e.acc||""})),gK=p=>(kL[p]||[]).map(e=>e.key),isKC=(p,i)=>(kC[`${p}_${i}`]||0)>Date.now(),mKC=(p,i,ms=45e3)=>{kC[`${p}_${i}`]=Date.now()+ms;},cKC=(p,i)=>{delete kC[`${p}_${i}`];};
 const isRate=s=>s===429,isDeadKey=s=>s===401||s===402||s===403,isFC=s=>isRate(s)||isDeadKey(s)||s>=500;
@@ -552,25 +564,45 @@ async function runProviderCall(provId,um,sys,msgs,stream,onTok,alive,hb){
 }
 
 async function aAIStream(um,mySeq,myEp,onTok){
+  pruneExpiredCooldowns();
   const hb=expHeb(um),sys=mkSys(um),msgs=[{role:"system",content:sys},...hist.slice(-8),{role:"user",content:um}],alive=()=>mySeq===chatSeq&&myEp===epoch;
-  const order=[...(lastGood&&CHAT_ORDER.includes(lastGood)?[lastGood]:[]),...CHAT_ORDER.filter(p=>p!==lastGood)].filter(p=>(kL[p]||[]).length>0);
+  const getOrder=()=>[...(lastGood&&CHAT_ORDER.includes(lastGood)?[lastGood]:[]),...CHAT_ORDER.filter(p=>p!==lastGood)].filter(p=>(kL[p]||[]).length>0);
+  let order=getOrder();
   SRV.begin("chat",order[0]?PROVIDERS[order[0]].name:"Pollinations","מנסח");
   for(const p of order){
     if(!alive())return"";
     const res=await runProviderCall(p,um,sys,msgs,true,onTok,alive,hb);
     if(res)return res;
   }
+  if(alive()&&await autoHealIfAllCooling()){
+    order=getOrder();
+    for(const p of order){
+      if(!alive())return"";
+      const res=await runProviderCall(p,um,sys,msgs,true,onTok,alive,hb);
+      if(res)return res;
+    }
+  }
   const fb=await aAI(um,mySeq,myEp);
   if(fb&&alive())onTok(fb,fb);
   return fb||"";
 }
 async function aAI(um,mySeq,myEp){
+  pruneExpiredCooldowns();
   const hb=expHeb(um),sys=mkSys(um),msgs=[{role:"system",content:sys},...hist.slice(-8),{role:"user",content:um}],alive=()=>mySeq===chatSeq&&myEp===epoch;
-  const order=[...(lastGood&&CHAT_ORDER.includes(lastGood)?[lastGood]:[]),...CHAT_ORDER.filter(p=>p!==lastGood)].filter(p=>(kL[p]||[]).length>0);
+  const getOrder=()=>[...(lastGood&&CHAT_ORDER.includes(lastGood)?[lastGood]:[]),...CHAT_ORDER.filter(p=>p!==lastGood)].filter(p=>(kL[p]||[]).length>0);
+  let order=getOrder();
   for(const p of order){
     if(!alive())return null;
     const res=await runProviderCall(p,um,sys,msgs,false,()=>{},alive,hb);
     if(res)return res;
+  }
+  if(alive()&&await autoHealIfAllCooling()){
+    order=getOrder();
+    for(const p of order){
+      if(!alive())return null;
+      const res=await runProviderCall(p,um,sys,msgs,false,()=>{},alive,hb);
+      if(res)return res;
+    }
   }
   if(!isCool("poll_free")&&alive()){
     try{const r=await fto(`https://text.pollinations.ai/${encodeURIComponent(um)}?system=${encodeURIComponent(sys)}`,{},6e3);if(r.ok){const t=cleanAI(await r.text());if(t&&!badR(t,hb)){SRV.done("chat","Pollinations (חינמי)","צ'אט");return t;}}}catch{mFail("poll_free",15e3);}
@@ -578,6 +610,7 @@ async function aAI(um,mySeq,myEp){
   SRV.fail("chat","כל הספקים");return null;
 }
 async function askVision(um,b64){
+  pruneExpiredCooldowns();
   SRV.begin("chat","Vision","ראייה");
   const hb=expHeb(um),pr=`${mkSys(um)}\nענה במדויק רק על מה שמופיע בתמונה ובהתאם לשאלת המשתמש (ללא כוכביות): ${um}`;
   const g=await rwk("gemini",async k=>{for(const m of PROVIDERS.gemini.models){try{const j=await gp(k,m,{contents:[{parts:[{inlineData:{mimeType:"image/jpeg",data:b64}},{text:pr}]}],generationConfig:{temperature:.25}},6500),t=cleanAI(j?.candidates?.[0]?.content?.parts?.[0]?.text);if(t&&!badR(t,hb)){SRV.done("chat","Gemini Vision","ראייה");return t;}}catch(e){if(isFC(e?.status))throw e;}}return null;});
@@ -705,8 +738,9 @@ async function vad(sid){
 }
 
 D.addEventListener("click",e=>{if(!e.target.closest(".dock")&&!e.target.closest("#liveBar")&&!e.target.closest(".pop"))$("plusPop")?.classList.remove("open");});
-D.addEventListener("visibilitychange",()=>{if(D.hidden)saveChatState();else D.title="yaniv • AI Voice & Chat";});
+D.addEventListener("visibilitychange",()=>{if(D.hidden)saveChatState();else{D.title="yaniv • AI Voice & Chat";pruneExpiredCooldowns();}});
 window.addEventListener("pagehide",saveChatState);
+setInterval(pruneExpiredCooldowns,3e5);
 window.addEventListener("DOMContentLoaded",async()=>{
   prepLogo();uTSBtn();syncKeys();rKeySlots();updPerms();updChatTA();
   try{await initDB();await lCl();}catch{}
