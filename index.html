@@ -26,6 +26,7 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
 .hubTop{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:800;color:var(--t);gap:6px;flex-wrap:wrap}.hubBadge{font-size:.66rem;padding:2px 9px;border-radius:99px;background:#e0f2fe;border:1px solid #7dd3fc;color:#0369a1;font-weight:700}
 .hcard{background:#ffffff;border:1px solid var(--b);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 8px rgba(15,23,42,.04)}.ht{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:800;color:var(--t)}.hs{font-size:.66rem;font-weight:700}.hbar{height:4px;border-radius:99px;background:#e2e8f0;overflow:hidden}.hbar i{display:block;height:100%;background:linear-gradient(90deg,#6d28d9,#0284c7,#10b981);transition:width .3s}.hl{font-size:.62rem;color:var(--m)}
 .cfBox{background:linear-gradient(155deg,#fffbeb,#ffffff);border:1px solid #fcd34d;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.vidBox{background:linear-gradient(155deg,#f0f9ff,#ffffff);border:1px solid #7dd3fc;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:6px}
 .kslot{display:flex;align-items:center;gap:5px;background:#ffffff;border:1px solid var(--b);border-radius:12px;padding:5px 7px;flex-wrap:wrap}.kslot.lck{border-color:#6ee7b7;background:#ecfdf5}.ksel{background:#f8fafc;border:1px solid var(--b);color:var(--t);border-radius:8px;padding:5px 4px;font-size:.7rem;outline:none;max-width:132px}
 .inp{background:#f8fafc;border:1px solid rgba(15,23,42,.16);color:var(--t);border-radius:13px;padding:8px 11px;font-size:.86rem;outline:none;width:100%}.inp:focus{border-color:#0284c7;background:#ffffff}
 #chat{flex:1 1 0%;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;background:linear-gradient(180deg,#fcfdff,#f5f7fb)}
@@ -36,7 +37,7 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
 @keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .macts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chip{background:#f1f5f9;border:1px solid rgba(15,23,42,.12);color:#0f172a;border-radius:99px;padding:4px 10px;font-size:.72rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700}.chip.gold{background:#fef3c7;border-color:#fcd34d;color:#78350f}.srvTag{font-size:.68rem;color:var(--m);padding:2px 6px}
 .dock{padding:6px 10px calc(10px + var(--sab));display:flex;flex-direction:column;gap:6px;flex-shrink:0;position:relative;z-index:20;background:linear-gradient(180deg,rgba(245,247,251,.6),#f4f6fa)}.dcard{background:#ffffff;border:1px solid rgba(15,23,42,.14);border-radius:24px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 24px rgba(15,23,42,.08)}.dcard:focus-within{border-color:#0284c7}
-#attBar,#modeBar{display:none;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--b2);border-radius:12px;padding:6px 9px;font-size:.78rem;color:var(--t)}#attBar img{width:38px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0}
+#attBar,#modeBar{display:none;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--b2);border-radius:12px;padding:6px 9px;font-size:.78rem;color:var(--t)}#attBar img,#attBar video{width:46px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#0f172a}
 .irow{display:flex;gap:4px;align-items:center;justify-content:space-between;width:100%;min-width:0}.cbtn{width:35px;height:35px;border-radius:50%;font-size:.98rem;font-weight:800;flex-shrink:0;padding:0}.cbtn.on{background:linear-gradient(135deg,#059669,#0284c7);border-color:#0284c7;color:#fff}.cbtn.stp{border-radius:12px;background:#f1f5f9;border-color:rgba(15,23,42,.16);color:#334155;font-size:.86rem}.cbtn.stp.on{background:#e11d48;border-color:#e11d48;color:#fff}
 .live-trig{width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(109,40,217,.35);background:linear-gradient(135deg,#6d28d9,#0284c7 55%,#10b981);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(2,132,199,.25)}.live-trig.on{animation:pls 1s infinite}
 #liveBar{display:none;flex-direction:column;gap:10px;padding:14px 12px calc(18px + var(--sab));background:linear-gradient(180deg,#ffffff,#f1f5f9);border-top:1px solid var(--b);flex-shrink:0;z-index:20}#liveBar.on{display:flex}
@@ -83,6 +84,11 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
     </div>
     <div class="row sb"><span style="font-size:.65rem;color:var(--m)">נשמרים ונקראים יחד אוטומטית ברוטציה</span><div class="row"><button type="button" class="btn bp sm" onclick="saveCf()">🔒 שמור Cloudflare</button><button type="button" class="btn bd sm" onclick="clrCf()">🗑️</button></div></div>
   </div>
+  <div class="vidBox">
+    <div class="row sb"><strong style="font-size:.76rem;color:#0369a1">🎬 Space / Endpoint מותאם אישית לווידאו (Gradio / ComfyUI)</strong><span id="vidSpaceBadge" class="hubBadge">ברירת מחדל</span></div>
+    <input id="vidSpaceIn" class="inp" autocomplete="off" placeholder="למשל: Lightricks/ltx-video-distilled או https://...hf.space"/>
+    <div class="row sb"><span style="font-size:.65rem;color:var(--m)">משמש לעדיפות ראשונה ביצירה ועריכת וידאו</span><div class="row"><button type="button" class="btn ba sm" onclick="saveVidSpace()">💾 שמור</button><button type="button" class="btn bd sm" onclick="clrVidSpace()">🗑️</button></div></div>
+  </div>
   <div style="font-size:.73rem;color:#0369a1;font-weight:800">🔐 מפתחות API (אפשר להכניס כמה מפתחות מופרדים בפסיק בכל שורה)</div>
   <div id="keySlots" class="col"></div>
 </div>
@@ -100,13 +106,15 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
 <div id="dockBox" class="dock">
   <div id="plusPop" class="pop">
     <div style="font-size:.76rem;font-weight:800;color:var(--m)">הוסף לצ'אט או ליצירה/עריכה:</div>
-    <div class="g3">
-      <button type="button" class="btn bp" style="flex-direction:column;padding:10px 6px;gap:4px" onclick="$('imgGal').click()"><span style="font-size:1.3rem">🖼️</span><span>תמונות</span></button>
-      <button type="button" class="btn ba" style="flex-direction:column;padding:10px 6px;gap:4px" onclick="openCam()"><span style="font-size:1.3rem">📷</span><span>מצלמה</span></button>
-      <button type="button" class="btn bv" style="flex-direction:column;padding:10px 6px;gap:4px" onclick="$('docGal').click()"><span style="font-size:1.3rem">📄</span><span>מסמכים</span></button>
+    <div class="g2" style="grid-template-columns:repeat(4,1fr)">
+      <button type="button" class="btn bp" style="flex-direction:column;padding:10px 4px;gap:4px" onclick="$('imgGal').click()"><span style="font-size:1.2rem">🖼️</span><span>תמונות</span></button>
+      <button type="button" class="btn ba" style="flex-direction:column;padding:10px 4px;gap:4px" onclick="$('vidGal').click()"><span style="font-size:1.2rem">🎞️</span><span>וידאו</span></button>
+      <button type="button" class="btn" style="flex-direction:column;padding:10px 4px;gap:4px" onclick="openCam()"><span style="font-size:1.2rem">📷</span><span>מצלמה</span></button>
+      <button type="button" class="btn bv" style="flex-direction:column;padding:10px 4px;gap:4px" onclick="$('docGal').click()"><span style="font-size:1.2rem">📄</span><span>מסמכים</span></button>
     </div>
     <input id="camImgNative" class="vhid" type="file" accept="image/*" capture="environment" onchange="atF(event,'image')"/>
     <input id="imgGal" class="vhid" type="file" accept="image/*,.heic,.heif,.avif,.webp,.bmp,.tiff" onchange="atF(event,'image')"/>
+    <input id="vidGal" class="vhid" type="file" accept="video/*,.mp4,.mov,.webm,.mkv" onchange="atVid(event)"/>
     <input id="docGal" class="vhid" type="file" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx,.xml,.html,.js,.py,.log,.rtf,text/*,application/pdf" onchange="atDoc(event)"/>
   </div>
   <div id="crePop" class="pop">
@@ -116,11 +124,11 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
   </div>
   <div class="dcard">
     <div id="modeBar"><span id="modeLbl" class="f1 ell" style="font-size:.76rem;font-weight:700"></span><button type="button" class="btn sm" onclick="dictatePrompt()">🎙️ בקול</button><button type="button" class="btn bd sm" onclick="setCreateMode('')">✕</button></div>
-    <div id="attBar"><img id="attThumb" style="display:none"/><span id="attLbl" class="f1 ell" style="font-size:.76rem;font-weight:700"></span><button type="button" class="btn bd sm" onclick="cAtt()">✕</button></div>
+    <div id="attBar"><img id="attThumb" style="display:none"/><video id="attVidPrev" style="display:none" muted playsinline></video><span id="attLbl" class="f1 ell" style="font-size:.76rem;font-weight:700"></span><button type="button" class="btn bd sm" onclick="cAtt()">✕</button></div>
     <input id="cIn" placeholder="כתוב הודעה, תיאור ליצירה, מילים לשיר או לחץ 🎙️..." onkeydown="if(event.key==='Enter')sendMsg()"/>
     <div class="irow">
       <div class="row" style="gap:4px">
-        <button type="button" class="cbtn" onclick="tPop('plusPop',event)" title="תמונות, מצלמה ומסמכים">+</button>
+        <button type="button" class="cbtn" onclick="tPop('plusPop',event)" title="תמונות, וידאו, מצלמה ומסמכים">+</button>
         <button type="button" id="btnImg" class="cbtn" onclick="openCrePop('img',event)" title="יצירה ועריכת תמונות AI">🎨</button>
         <button type="button" id="btnVid" class="cbtn" onclick="openCrePop('vid',event)" title="יצירה ועריכת סרטון AI">🎬</button>
         <button type="button" id="btnMus" class="cbtn" onclick="openCrePop('mus',event)" title="יצירת מוזיקה ממילים">🎵</button>
@@ -129,7 +137,7 @@ header{padding:10px 12px;background:linear-gradient(90deg,#ffffff,#f8fafc);borde
       <div class="row" style="gap:4px">
         <button type="button" id="stopChatBtn" class="cbtn stp" onclick="hStop()" title="עצור">■</button>
         <button type="button" class="cbtn on" onclick="sendMsg()" title="שלח">➤</button>
-        <button type="button" id="liveBtn" class="live-trig" onclick="tLiv()" title="שיחה קולית Live (גם ליצירה ועריכה בקול)" aria-label="Live"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg></button>
+        <button type="button" id="liveBtn" class="live-trig" onclick="tLiv()" title="שיחה קולית Live" aria-label="Live"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg></button>
       </div>
     </div>
   </div>
@@ -159,7 +167,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 window.addEventListener("error",()=>{});window.addEventListener("unhandledrejection",e=>{e.preventDefault?.();});
 const fto=async(u,o={},ms=5e3)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,{...o,signal:c.signal});}finally{clearTimeout(t);}},pj=(u,b,hd={},ms=5e3)=>fto(u,{method:"POST",headers:{"Content-Type":AJ,...hd},body:J.stringify(b)},ms);
 const tPop=(i,ev)=>{ev?.stopPropagation?.();const p=$(i),o=p.classList.contains("open");["plusPop","crePop"].forEach(x=>$(x)?.classList.remove("open"));if(!o)p.classList.add("open");};
-const b64Of=bl=>new Promise(rs=>{const rd=new FileReader();rd.onloadend=()=>rs((rd.result||"").split(",")[1]||"");rd.onerror=()=>rs("");rd.readAsDataURL(bl);}),detLang=t=>/[\u0590-\u05FF]/.test(t)?"he":(/[\u0600-\u06FF]/.test(t)?"ar":(/[\u0400-\u04FF]/.test(t)?"ru":(/[A-Za-z]/.test(t)?"en":"he"))),bcpLang=c=>({he:"he-IL",ar:"ar-SA",ru:"ru-RU",en:"en-US"}[c]||"he-IL");
+const b64Of=bl=>new Promise(rs=>{const rd=new FileReader();rd.onloadend=()=>rs((rd.result||"").split(",")[1]||"");rd.onerror=()=>rs("");rd.readAsDataURL(bl);});
+const toDataUrl=bl=>new Promise((rs,rj)=>{const rd=new FileReader();rd.onload=()=>rs(rd.result);rd.onerror=rj;rd.readAsDataURL(bl);});
+const detLang=t=>/[\u0590-\u05FF]/.test(t)?"he":(/[\u0600-\u06FF]/.test(t)?"ar":(/[\u0400-\u04FF]/.test(t)?"ru":(/[A-Za-z]/.test(t)?"en":"he"))),bcpLang=c=>({he:"he-IL",ar:"ar-SA",ru:"ru-RU",en:"en-US"}[c]||"he-IL");
 function saveToPhone(bl,name){if(!bl)return 0;const u=ou(bl),a=ce("a");a.href=u;a.download=name;a.style.display="none";D.body.appendChild(a);a.click();a.remove();setTimeout(()=>ru(u),6e4);T(`✅ נשמר: ${name}`);return 1;}
 
 const V19=`v_eitan|איתן|דיאטן קליני, כושר ורפואה|גבר|🩺|Fenrir|-26|-8|.88|.70|m|deep|תזונה, דיאטה, כושר ורפואה|שלום, אני איתן, כאן כדי לעזור לך בבריאות ובכושר.|אתה איתן, דיאטן קליני ומומחה לכושר ורפואה
@@ -244,9 +254,14 @@ function syncKeys(){
   const cfb=$("cfBadge");if(cfb){const n=(kL.cloudflare||[]).length;cfb.innerText=n?`🟢 פעיל (${n} טוקן)`:((cfA||cfT)?"🟡 חסר שדה שני":"לא מוגדר");}
   if($("cfAccIn")&&!$("cfAccIn").value&&cfA)$("cfAccIn").value=cfA;
   if($("cfTokIn")&&!$("cfTokIn").value&&cfT)$("cfTokIn").value=cfT;
+  const vs=(lg("y_vid_space")||"").trim(),vsb=$("vidSpaceBadge");
+  if($("vidSpaceIn")&&!$("vidSpaceIn").value&&vs)$("vidSpaceIn").value=vs;
+  if(vsb)vsb.innerText=vs?"🟢 מותאם אישית":"ברירת מחדל";
 }
 function saveCf(){const a=$("cfAccIn").value.trim(),t=$("cfTokIn").value.trim();if(!a||!t)return T("הכנס גם Account ID וגם API Token");ls("y_cf_acc",a);ls("y_cf_tok",t);kC={};sC={};syncKeys();rHub();T("🔒 Cloudflare נשמר!");}
 function clrCf(){L.removeItem("y_cf_acc");L.removeItem("y_cf_tok");$("cfAccIn").value="";$("cfTokIn").value="";kC={};sC={};syncKeys();rHub();T("Cloudflare נוקה");}
+function saveVidSpace(){const v=($("vidSpaceIn")?.value||"").trim();if(!v)return T("הכנס כתובת Space או URL");ls("y_vid_space",v);syncKeys();T("💾 כתובת הווידאו נשמרה!");}
+function clrVidSpace(){L.removeItem("y_vid_space");if($("vidSpaceIn"))$("vidSpaceIn").value="";syncKeys();T("נוקה");}
 function provSelectHtml(i,cur){
   const main=Object.entries(PROVIDERS).filter(([,v])=>!v.opt).map(([k,v])=>`<option value="${k}"${cur===k?" selected":""}>${esc(v.name)}</option>`).join("");
   const opt=Object.entries(PROVIDERS).filter(([,v])=>v.opt).map(([k,v])=>`<option value="${k}"${cur===k?" selected":""}>${esc(v.name)}</option>`).join("");
@@ -274,7 +289,7 @@ function openCam(){$("plusPop").classList.remove("open");if(!window.isSecureCont
 function closeCam(){clearInterval(camIv);if(camRec?.state==="recording")try{camRec.stop();}catch{}camRec=null;$("camTimer").style.display="none";$("camVidBtn").innerText="🎥 הקלט וידאו";$("camVidBtn").classList.remove("bd");if(camStr){camStr.getTracks().forEach(t=>t.stop());camStr=null;}$("camVid").srcObject=null;cM("camMod");}
 async function flipCam(){camFacing=camFacing==="environment"?"user":"environment";if(camStr)camStr.getTracks().forEach(t=>t.stop());try{camStr=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFacing}}});$("camVid").srcObject=camStr;}catch{T("אין מצלמה אחרת");}}
 function capCamPhoto(){const v=$("camVid"),cv=ce("canvas");cv.width=v.videoWidth||1280;cv.height=v.videoHeight||720;cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);cv.toBlob(bl=>{if(!bl)return;closeCam();const u=ou(bl);addMsg("u","",{type:"image",url:u,blob:bl});pickImg(bl,u);if(liveOn)sendMsg("תאר בקצרה מה בתמונה.");},"image/png",1);}
-async function togCamVid(){const b=$("camVidBtn"),tm=$("camTimer");if(camRec?.state==="recording"){clearInterval(camIv);camRec.stop();return;}if(!camStr)return;let recStr=camStr;try{const ms=await gMic();if(ms)recStr=new MediaStream([...camStr.getVideoTracks(),...ms.getAudioTracks()]);}catch{}camCs=[];try{camRec=new MediaRecorder(recStr);}catch{return T("לא נתמך");}camRec.ondataavailable=e=>{if(e.data.size)camCs.push(e.data);};camRec.onstop=()=>{const bl=new Blob(camCs,{type:"video/mp4"});recStr.getAudioTracks().forEach(t=>t.stop());closeCam();if(bl.size<500)return;const u=ou(bl);addMsg("u","",{type:"video",url:u,blob:bl});lastOut={type:"video",blob:bl,url:u};att={type:"video",blob:bl,url:u};showAtt("🎬 סרטון מצלמה מצורף");};camRec.start();let s=0;tm.style.display="block";tm.innerText="00:00";b.innerText="⏹ עצור";b.classList.add("bd");camIv=setInterval(()=>{s++;tm.innerText=`${String(floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;},1e3);}
+async function togCamVid(){const b=$("camVidBtn"),tm=$("camTimer");if(camRec?.state==="recording"){clearInterval(camIv);camRec.stop();return;}if(!camStr)return;let recStr=camStr;try{const ms=await gMic();if(ms)recStr=new MediaStream([...camStr.getVideoTracks(),...ms.getAudioTracks()]);}catch{}camCs=[];try{camRec=new MediaRecorder(recStr);}catch{return T("לא נתמך");}camRec.ondataavailable=e=>{if(e.data.size)camCs.push(e.data);};camRec.onstop=()=>{const bl=new Blob(camCs,{type:"video/mp4"});recStr.getAudioTracks().forEach(t=>t.stop());closeCam();if(bl.size<500)return;const u=ou(bl);addMsg("u","",{type:"video",url:u,blob:bl});pickVid(bl,u);};camRec.start();let s=0;tm.style.display="block";tm.innerText="00:00";b.innerText="⏹ עצור";b.classList.add("bd");camIv=setInterval(()=>{s++;tm.innerText=`${String(floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;},1e3);}
 
 function openRec(){unlock();$("recNameIn").value=$("clNameIn").value;rBlob=null;rSec=0;$("recTime").innerText="00:00 / 00:30";$("recProg").style.width="0%";$("recSt").innerText="לחץ הקלט (עד 30 שניות)...";$("recPauseBtn").disabled=$("recPlayBtn").disabled=$("recSaveBtn").disabled=1;$("recMainBtn").innerText="🎙️ הקלט";$("recMainBtn").classList.remove("bd");$("recWave").getContext("2d").clearRect(0,0,520,64);oM("recMod");if(navigator.mediaDevices?.getUserMedia)togRec();else $("recSt").innerText="פתח רשם פלאפון חיצוני";}
 function closeRec(){clearInterval(rIv);if(rMr&&rMr.state!=="inactive")try{rMr.stop();}catch{}rMr=null;if(rStr){rStr.getTracks().forEach(t=>t.stop());rStr=null;}if(rCtx)try{rCtx.close();}catch{}rCtx=null;if(rAu){try{rAu.pause();}catch{}rAu=null;}cM("recMod");}
@@ -337,7 +352,7 @@ function initDB(){try{navigator.storage?.persist?.().catch(()=>{});}catch{}retur
 function saveChatState(){ls("y_hist",J.stringify(hist.slice(-16)));ls("y_ch",J.stringify(chatRecs.slice(-40)));}
 async function sCMsg(rec){chatRecs.push(rec);if(chatRecs.length>40)chatRecs=chatRecs.slice(-40);saveChatState();if(db&&rec.blob)await txw("chat",s=>s.put({id:rec.id,blob:rec.blob}));return rec.id;}
 function removeChatRecById(id){if(!id)return;chatRecs=chatRecs.filter(x=>x.id!==id);saveChatState();if(db)txw("chat",s=>s.delete(id));}
-function showWelcome(){if($("chat").children.length)return;const w=ce("div");w.className="welcome";w.id="welcomeBox";w.innerHTML=`<div class="wAv">${selV.cl?"🧬":esc(selV.ic)}</div><div style="font-weight:900;font-size:1.1rem">שלום! אני <span style="color:#0284c7">${esc(selV.n)}</span></div><div style="font-size:.82rem;color:#475569;line-height:1.5">${selV.cl?"קול משובט פעיל ומוכן לשיחה":esc(selV.t+" — "+selV.desc)}</div><div class="qgrid"><button type="button" class="qchip" onclick="sendMsg('היי! ספר לי בקצרה במה אתה מתמחה')">👋 הכרות מהירה</button><button type="button" class="qchip" onclick="tLiv()">🎙️ התחל שיחת Live</button><button type="button" class="qchip" onclick="setCreateMode('img')">🎨 צור תמונה</button><button type="button" class="qchip" onclick="setCreateMode('mus')">🎵 צור שיר ממילים</button></div>`;$("chat").appendChild(w);}
+function showWelcome(){if($("chat").children.length)return;const w=ce("div");w.className="welcome";w.id="welcomeBox";w.innerHTML=`<div class="wAv">${selV.cl?"🧬":esc(selV.ic)}</div><div style="font-weight:900;font-size:1.1rem">שלום! אני <span style="color:#0284c7">${esc(selV.n)}</span></div><div style="font-size:.82rem;color:#475569;line-height:1.5">${selV.cl?"קול משובט פעיל ומוכן לשיחה":esc(selV.t+" — "+selV.desc)}</div><div class="qgrid"><button type="button" class="qchip" onclick="sendMsg('היי! ספר לי בקצרה במה אתה מתמחה')">👋 הכרות מהירה</button><button type="button" class="qchip" onclick="tLiv()">🎙️ התחל שיחת Live</button><button type="button" class="qchip" onclick="setCreateMode('img')">🎨 צור/ערוך תמונה</button><button type="button" class="qchip" onclick="setCreateMode('vid')">🎬 צור/ערוך וידאו</button><button type="button" class="qchip" onclick="setCreateMode('mus')">🎵 צור שיר</button></div>`;$("chat").appendChild(w);}
 async function restoreChat(){const arr=jp(lg("y_ch"),"[]");if(!arr.length){showWelcome();return;}const bm={};for(const x of await txr("chat"))bm[x.id]=x.blob;chatRecs=arr;for(const m of arr){const bl=bm[m.id]||null,u=bl?ou(bl):(m.url||"");if(m.mediaType&&u)addMsg(m.who,m.txt||"",{type:m.mediaType,url:u,blob:bl},0,m.id);else if(m.txt)addMsg(m.who,m.txt,null,0,m.id);}if(!$("chat").children.length)showWelcome();}
 
 async function lCl(){cls=(await txr("clones")).sort((a,b)=>b.ts-a.ts).map(c=>({...c,sampleBlob:c.wavBuf?new Blob([c.wavBuf],{type:c.mime||"audio/wav"}):null,cloneBlob:c.clBuf?new Blob([c.clBuf],{type:c.clMime||"audio/wav"}):(c.wavBuf?new Blob([c.wavBuf],{type:c.mime||"audio/wav"}):null)}));return cls;}
@@ -385,10 +400,11 @@ async function shV(bl,v,isF=0){
 }
 const dEm=t=>/\?!|וואו|מדהים/.test(t)?{p:4,r:3}:(/!|חחח|כיף|נהדר|שמח/.test(t)?{p:3,r:5}:(/חשוב|זהירות|בעיה/.test(t)?{p:-2,r:-5}:{p:0,r:0})),fNS=t=>(t||"").replace(/```[\s\S]*?```/g," ").replace(/https?:\/\/\S+/g," ").replace(/[*`_#>|~]/g," ").replace(/\s+/g," ").trim();
 
-const spU=id=>`https://${id.split("/")[0].toLowerCase().replace(/[^a-z0-9-]/g,"-")}-${id.split("/")[1].toLowerCase().replace(/[^a-z0-9-]/g,"-")}.hf.space`,hfH=()=>{const sl=gKS("hf"),a=sl.find(s=>s.idx===(akI.hf??0)&&!isKC("hf",s.idx))||sl.find(s=>!isKC("hf",s.idx))||sl[0];return a?{Authorization:`Bearer ${a.key}`}:{};};
+const spU=id=>{if(/^https?:\/\//i.test(id))return id.replace(/\/+$/,"");return`https://${id.split("/")[0].toLowerCase().replace(/[^a-z0-9-]/g,"-")}-${id.split("/")[1].toLowerCase().replace(/[^a-z0-9-]/g,"-")}.hf.space`;};
+const hfH=()=>{const sl=gKS("hf"),a=sl.find(s=>s.idx===(akI.hf??0)&&!isKC("hf",s.idx))||sl.find(s=>!isKC("hf",s.idx))||sl[0];return a?{Authorization:`Bearer ${a.key}`}:{};};
 async function grInfo(u,ms=2400){if(_gC[u]&&Date.now()-_gC[u].ts<3e5)return _gC[u].d;for(const p of["/gradio_api",""]){try{const r=await fto(u+p+"/info",{headers:hfH()},ms);if(r.ok){const d={p,info:await r.json()};_gC[u]={ts:Date.now(),d};return d;}}catch{}}throw 0;}
 async function grUp(u,p,bl,fn="s.wav"){const fd=new FormData();fd.append("files",bl,fn);const r=await fto(u+p+"/upload",{method:"POST",headers:hfH(),body:fd},8e3);if(!r.ok)throw 0;const pt=(await r.json())[0];return{path:pt,url:`${u}${p}/file=${pt}`,orig_name:fn,meta:{_type:"gradio.FileData"}};}
-const grAll=(x,pL=0,out=[])=>{if(!x)return out;if(typeof x==="string"&&/^(http|\/|data:image)/.test(x)){out.push({url:x});return out;}if(typeof x==="object"&&!Array.isArray(x)){if(x.url||x.path){out.push(x);return out;}if(x.image)return grAll(x.image,pL,out);if(x.video)return grAll(x.video,pL,out);if(x.value)return grAll(x.value,pL,out);return out;}if(Array.isArray(x)){for(const z of(pL?[...x].reverse():x))grAll(z,pL,out);}return out;};
+const grAll=(x,pL=0,out=[])=>{if(!x)return out;if(typeof x==="string"&&/^(http|\/|data:image|data:video)/.test(x)){out.push({url:x});return out;}if(typeof x==="object"&&!Array.isArray(x)){if(x.url||x.path){out.push(x);return out;}if(x.image)return grAll(x.image,pL,out);if(x.video)return grAll(x.video,pL,out);if(x.value)return grAll(x.value,pL,out);return out;}if(Array.isArray(x)){for(const z of(pL?[...x].reverse():x))grAll(z,pL,out);}return out;};
 const hasImgArg=ps=>ps.some(x=>/image|gallery/.test((x.component||"").toLowerCase())||/image|img/.test((x.parameter_name||x.label||"").toLowerCase()));
 const hasPromptArg=ps=>ps.some(x=>(x.type==="string"||(x.component||"").toLowerCase().includes("textbox"))&&!/neg|aspect|ratio|lora|model|style|format|preset/.test((x.parameter_name||x.label||"").toLowerCase()));
 async function callGr(sp,bL,ms=14e3,rawT=0,pL=0,check=async()=>1){
@@ -410,7 +426,7 @@ async function callGr(sp,bL,ms=14e3,rawT=0,pL=0,check=async()=>1){
   }catch{}throw 0;
 }
 async function gGC(){if(window._grMod)return window._grMod;if(grCdnDead)return null;for(const u of["https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js","https://esm.sh/@gradio/client"]){try{const m=await Promise.race([import(u),W(2800).then(()=>null)]);if(m?.Client){window._grMod=m;return m;}}catch{}}grCdnDead=1;return null;}
-async function grRun(sps,opt){const{file,fn="s.wav",onArgs,ms=18e3,rawT=0,pL=0,okCb=()=>1,epFilter=()=>1,psFilter=()=>1,check=async()=>1,hubCh="",actLbl=""}=opt,mod=await gGC(),sl=gKS("hf").find(s=>!isKC("hf",s.idx)),fObj=file?new File([file],fn,{type:file.type||(fn.endsWith("wav")?"audio/wav":"image/jpeg")}):null;if(mod)for(const sp of sps){if(!okCb()||isCool(sp))continue;const sn=sp.split("/")[1]||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const app=await Promise.race([mod.Client.connect(sp,sl?{token:sl.key,hf_token:sl.key}:{}),W(4500).then(()=>{throw 0;})]),api=await app.view_api(),bu=spU(sp);for(const[epN,ep]of[...Object.entries(api?.named_endpoints||{}),...Object.entries(api?.unnamed_endpoints||{})]){if(!epFilter(epN,api))continue;const ps=ep?.parameters||[];if(!psFilter(ps,api))continue;const res=await Promise.race([app.predict(/^\d+$/.test(epN)?+epN:epN,onArgs(ps,fObj?mod.handle_file(fObj):null)),W(ms).then(()=>null)]);if(rawT&&res?.data?.[0]){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return res.data[0];}for(const it of grAll(res?.data,pL,[])){let fu=it?.url||(it?.path?`${bu}/gradio_api/file=${it.path}`:null);if(fu?.startsWith("/"))fu=bu+fu;if(!fu)continue;const bl=await(await fto(fu,sl?{headers:{Authorization:`Bearer ${sl.key}`}}:{},12e3)).blob();if(bl?.size>600&&await check(bl)){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}}mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}for(const sp of sps){if(!okCb())break;if(isCool(sp))continue;const sn=sp.split("/")[1]||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const bl=await callGr(sp,async(u,p,eps)=>{const l=[],up=file?await grUp(u,p,file,fn):null;for(const[ep,e]of eps){if(!epFilter(ep))continue;const ps=e.parameters||[];if(psFilter(ps))l.push({ep,args:onArgs(ps,up)});}return l;},ms,rawT,pL,check);if(bl){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}return null;}
+async function grRun(sps,opt){const{file,fn="s.wav",onArgs,ms=18e3,rawT=0,pL=0,okCb=()=>1,epFilter=()=>1,psFilter=()=>1,check=async()=>1,hubCh="",actLbl=""}=opt,mod=await gGC(),sl=gKS("hf").find(s=>!isKC("hf",s.idx)),fObj=file?new File([file],fn,{type:file.type||(fn.endsWith("mp4")?"video/mp4":(fn.endsWith("wav")?"audio/wav":"image/jpeg"))}):null;if(mod)for(const sp of sps){if(!okCb()||isCool(sp))continue;const sn=sp.split("/").pop()||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const app=await Promise.race([mod.Client.connect(spU(sp),sl?{token:sl.key,hf_token:sl.key}:{}),W(4500).then(()=>{throw 0;})]),api=await app.view_api(),bu=spU(sp);for(const[epN,ep]of[...Object.entries(api?.named_endpoints||{}),...Object.entries(api?.unnamed_endpoints||{})]){if(!epFilter(epN,api))continue;const ps=ep?.parameters||[];if(!psFilter(ps,api))continue;const res=await Promise.race([app.predict(/^\d+$/.test(epN)?+epN:epN,onArgs(ps,fObj?mod.handle_file(fObj):null)),W(ms).then(()=>null)]);if(rawT&&res?.data?.[0]){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return res.data[0];}for(const it of grAll(res?.data,pL,[])){let fu=it?.url||(it?.path?`${bu}/gradio_api/file=${it.path}`:null);if(fu?.startsWith("/"))fu=bu+fu;if(!fu)continue;const bl=await(await fto(fu,sl?{headers:{Authorization:`Bearer ${sl.key}`}}:{},12e3)).blob();if(bl?.size>600&&await check(bl)){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}}mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}for(const sp of sps){if(!okCb())break;if(isCool(sp))continue;const sn=sp.split("/").pop()||sp;if(hubCh)SRV.begin(hubCh,sn,actLbl);try{const bl=await callGr(sp,async(u,p,eps)=>{const l=[],up=file?await grUp(u,p,file,fn):null;for(const[ep,e]of eps){if(!epFilter(ep))continue;const ps=e.parameters||[];if(psFilter(ps))l.push({ep,args:onArgs(ps,up)});}return l;},ms,rawT,pL,check);if(bl){mOk(sp);if(hubCh)SRV.done(hubCh,sn,actLbl);return bl;}}catch{mFail(sp,3e4);if(hubCh)SRV.fail(hubCh,sn);}}return null;}
 
 const PRX=[u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,u=>`https://corsproxy.io/?${encodeURIComponent(u)}`];
 async function fUrlAny(u,ms=2500){try{return await Promise.any([u,...PRX.map(fn=>fn(u))].map(async x=>{const r=await fto(x,{referrerPolicy:"no-referrer"},ms);if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<=250)throw 0;return{bl,ct:(r.headers.get("content-type")||bl.type||"").toLowerCase()};}));}catch{return null;}}
@@ -456,8 +472,16 @@ function bLP(el,b){let tm=null,sx=0,sy=0,lp=0;el.oncontextmenu=e=>e.preventDefau
 function ctxD(){cM("ctxMod");if(ctxTarget){removeChatRecById(ctxTarget.dataset.recId);ctxTarget.remove();if(!$("chat").children.length)showWelcome();updChatTA();}}
 
 /* ===== Attachments (Images, Video, Documents) & Creation Modes ===== */
-function showAtt(lbl,thumb=""){att&&($("attBar").style.display="flex");$("attLbl").innerText=lbl;const im=$("attThumb");if(thumb){im.src=thumb;im.style.display="block";}else im.style.display="none";}
-function pickImg(blob,url){att={type:"image",blob,url};showAtt("🖼️ תמונה מצורפת (שאלה / עריכה / הנפשה)",url);$("cIn").focus();}
+function showAtt(lbl,thumb="",isVid=0){
+  if(!att){$("attBar").style.display="none";return;}
+  $("attBar").style.display="flex";$("attLbl").innerText=lbl;
+  const im=$("attThumb"),vd=$("attVidPrev");
+  if(isVid&&thumb){im.style.display="none";vd.src=thumb;vd.style.display="block";}
+  else if(thumb){vd.style.display="none";im.src=thumb;im.style.display="block";}
+  else{im.style.display="none";vd.style.display="none";}
+}
+function pickImg(blob,url){att={type:"image",blob,url};showAtt("🖼️ תמונה מצורפת (שאלה / עריכה / הנפשה)",url,0);$("cIn").focus();}
+function pickVid(blob,url){att={type:"video",blob,url};lastOut={type:"video",blob,url};showAtt("🎬 וידאו מצורף (עריכה / שינוי סגנון)",url,1);$("cIn").focus();}
 function cAtt(){att=null;$("attBar").style.display="none";}
 function setCreateMode(m){
   createMode=m;$("crePop")?.classList.remove("open");
@@ -466,7 +490,7 @@ function setCreateMode(m){
   if(!m){mb.style.display="none";ci.placeholder="כתוב הודעה, תיאור ליצירה, מילים לשיר או לחץ 🎙️...";return;}
   mb.style.display="flex";
   if(m==="img"){$("btnImg")?.classList.add("on");ml.innerText="🎨 מצב: יצירת / עריכת תמונה AI";ci.placeholder="תאר תמונה ליצירה או שינוי לתמונה המצורפת...";}
-  else if(m==="vid"){$("btnVid")?.classList.add("on");ml.innerText="🎬 מצב: יצירת / עריכת סרטון AI";ci.placeholder="תאר סרטון ליצירה או איך להנפיש/לערוך...";}
+  else if(m==="vid"){$("btnVid")?.classList.add("on");ml.innerText="🎬 מצב: יצירת / הנפשת / עריכת סרטון AI";ci.placeholder="תאר סרטון ליצירה, הנפשה או עריכה...";}
   else if(m==="mus"){$("btnMus")?.classList.add("on");ml.innerText="🎵 מצב: יצירת מוזיקה ממילים";ci.placeholder="כתוב מילים לשיר או נושא וסגנון למוזיקה...";}
   ci.focus();
 }
@@ -476,10 +500,10 @@ function openCrePop(kind,ev){
   const pop=$("crePop"),ttl=$("crePopTtl"),bs=$("crePopBtns");$("plusPop")?.classList.remove("open");
   if(kind==="img"){
     ttl.innerText="🎨 יצירה ועריכת תמונה AI";
-    bs.innerHTML=`<button type="button" class="btn bp" onclick="setCreateMode('img')">✨ צור תמונה חדשה</button><button type="button" class="btn ba" onclick="setCreateMode('img');if(!att)$('imgGal').click()">✏️ ערוך תמונה קיימת</button>`;
+    bs.innerHTML=`<button type="button" class="btn bp" onclick="setCreateMode('img')">✨ צור תמונה חדשה</button><button type="button" class="btn ba" onclick="setCreateMode('img');if(!att||att.type!=='image')$('imgGal').click()">✏️ ערוך תמונה קיימת</button>`;
   }else if(kind==="vid"){
-    ttl.innerText="🎬 יצירה ועריכת סרטון AI";
-    bs.innerHTML=`<button type="button" class="btn ba" onclick="setCreateMode('vid')">✨ צור סרטון חדש</button><button type="button" class="btn bv" onclick="setCreateMode('vid')">✏️ ערוך / הנפש לסרטון</button>`;
+    ttl.innerText="🎬 יצירה, הנפשה ועריכת וידאו AI";
+    bs.innerHTML=`<button type="button" class="btn ba" onclick="setCreateMode('vid')">✨ טקסט / תמונה לווידאו</button><button type="button" class="btn bv" onclick="setCreateMode('vid');if(!att||att.type!=='video')$('vidGal').click()">✂️ ערוך וידאו קיים</button>`;
   }else{
     ttl.innerText="🎵 יצירת מוזיקה ממילים";
     bs.innerHTML=`<button type="button" class="btn bw" style="grid-column:1/-1" onclick="setCreateMode('mus')">🎵 כתוב מילים או תיאור ליצירת מוזיקה</button>`;
@@ -514,8 +538,8 @@ function addMsg(who,txt="",media=null,sv=1,recId=""){
   $("welcomeBox")?.remove();
   const b=ce("div");b.className="msg "+who+(media&&!txt?" med":"");const rid=recId||("c_"+Date.now()+"_"+floor(random()*999));b.dataset.recId=rid;
   if(media){
-    if(media.type==="image"){const im=ce("img");im.src=media.url;im.onclick=()=>{if(!selMode&&media.blob)pickImg(media.blob,media.url);};b.appendChild(im);if(who==="u"&&media.blob){const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד",()=>saveToPhone(media.blob,`yaniv_${Date.now()}.png`),"chip gold"),mkB("✏️ ערוך",()=>{pickImg(media.blob,media.url);setCreateMode("img");}));b.appendChild(ac);}}
-    else if(media.type==="video"){const v=ce("video");v.src=media.url;v.controls=1;v.playsInline=1;b.appendChild(v);if(media.blob){const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד MP4",()=>saveToPhone(media.blob,`yaniv_${Date.now()}.mp4`),"chip gold"));b.appendChild(ac);}}
+    if(media.type==="image"){const im=ce("img");im.src=media.url;im.onclick=()=>{if(!selMode&&media.blob)pickImg(media.blob,media.url);};b.appendChild(im);if(who==="u"&&media.blob){const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד",()=>saveToPhone(media.blob,`yaniv_${Date.now()}.png`),"chip gold"),mkB("✏️ ערוך",()=>{pickImg(media.blob,media.url);setCreateMode("img");}),mkB("🎬 הנפש",()=>{pickImg(media.blob,media.url);setCreateMode("vid");}));b.appendChild(ac);}}
+    else if(media.type==="video"){const v=ce("video");v.src=media.url;v.controls=1;v.playsInline=1;b.appendChild(v);if(media.blob){const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד MP4",()=>saveToPhone(media.blob,`yaniv_${Date.now()}.mp4`),"chip gold"),mkB("✂️ ערוך וידאו",()=>pickVid(media.blob,media.url)));b.appendChild(ac);}}
     else if(media.type==="audio"){const au=ce("audio");au.src=media.url;au.controls=1;b.appendChild(au);if(media.blob){const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד שמע",()=>saveToPhone(media.blob,`yaniv_music_${Date.now()}.wav`),"chip gold"));b.appendChild(ac);}}
   }
   if(txt!==null&&txt!==undefined&&(txt||who==="a"||who==="u")){const s=ce("span");s.innerText=txt;b.appendChild(s);}
@@ -530,6 +554,7 @@ function addMsg(who,txt="",media=null,sv=1,recId=""){
 }
 async function normalizeAnyImgFile(f){if(/image\/(jpeg|png|webp|gif)/i.test(f.type||""))return f;try{const u=ou(f),im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u;});const cv=ce("canvas");cv.width=im.naturalWidth||1280;cv.height=im.naturalHeight||720;cv.getContext("2d").drawImage(im,0,0);ru(u);return await new Promise(r=>cv.toBlob(b=>r(b||f),"image/png",1));}catch{return f;}}
 async function atF(e){$("plusPop").classList.remove("open");const f=e.target.files[0];if(!f)return;const imgBlob=await normalizeAnyImgFile(f),u=ou(imgBlob);addMsg("u","",{type:"image",url:u,blob:imgBlob});lastOut={type:"image",blob:imgBlob,url:u};pickImg(imgBlob,u);if(liveOn)sendMsg("תאר בקצרה מה בתמונה.");e.target.value="";}
+function atVid(e){$("plusPop").classList.remove("open");const f=e.target.files?.[0];if(!f)return;e.target.value="";const u=ou(f);addMsg("u","",{type:"video",url:u,blob:f});pickVid(f,u);setCreateMode("vid");}
 function extractPdfTextFallback(buf){try{const raw=new TextDecoder("latin1").decode(new Uint8Array(buf)),pts=[];for(const m of raw.matchAll(/\(([^()\\]{2,120})\)/g))pts.push(m[1]);return pts.join(" ").replace(/[^\x20-\x7E\u0590-\u05FF\s]/g," ").replace(/\s+/g," ").trim().slice(0,12e3);}catch{return"";}}
 async function atDoc(e){
   $("plusPop").classList.remove("open");const f=e.target.files[0];if(!f)return;e.target.value="";
@@ -544,40 +569,90 @@ async function atDoc(e){
 }
 async function pIm(blob,mD=1024){let img=null,w=0,h=0;try{img=await createImageBitmap(blob);w=img.width;h=img.height;}catch{const u=ou(blob),im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u;});ru(u);img=im;w=im.naturalWidth||1024;h=im.naturalHeight||768;}const sc=min(1,mD/max(w,h)),nw=max(64,round(w*sc)),nh=max(64,round(h*sc)),cv=ce("canvas");cv.width=nw;cv.height=nh;cv.getContext("2d").drawImage(img,0,0,nw,nh);img.close?.();return{blob:await new Promise(r=>cv.toBlob(r,"image/jpeg",.94)),b64:cv.toDataURL("image/jpeg",.94).split(",")[1],w:nw,h:nh};}
 
-/* ===== AI Image, Video & Music Generation / Editing ===== */
+/* ===== AI Image, Video (T2V / I2V / V2V) & Music Generation / Editing ===== */
 async function trE(t){if(!/[\u0590-\u05FF]/.test(t))return t;const q=`Translate literally to concise English prompt ONLY: ${t}`,r=await Promise.race([aAI(q,chatSeq,epoch),W(2800).then(()=>null)]);return r?r.replace(/^["']|["']$/g,"").trim():t;}
 async function gIC(k,parts,ms=24e3){for(const gm of["gemini-2.5-flash-image","gemini-2.0-flash-exp-image-generation"]){try{const j=await gp(k,gm,{contents:[{parts}],generationConfig:{responseModalities:["IMAGE","TEXT"]}},ms),im=j?.candidates?.[0]?.content?.parts?.find(p=>p.inlineData?.data);if(im){SRV.done("media","Google Gemini Image","תמונה");return b2B(im.inlineData.data,im.inlineData.mimeType);}}catch(e){if(isFC(e?.status))throw e;}}return null;}
 async function pollImgGen(en,okCb){if(!okCb())return null;const sd=floor(random()*99999);if(gK("poll").length){const res=await rwk("poll",async k=>{const r=await fto(`https://gen.pollinations.ai/image/${encodeURIComponent(en)}?width=1024&height=1024&nologo=true&seed=${sd}`,{headers:{Authorization:`Bearer ${k}`}},14e3);if(!r.ok)throw{status:r.status};const bl=await r.blob();return bl.size>5e3?bl:null;},okCb);if(res){SRV.done("media","Pollinations Image","תמונה");return res;}}try{const r=await fto(`https://image.pollinations.ai/prompt/${encodeURIComponent(en)}?width=1024&height=1024&nologo=true&seed=${sd}`,{referrerPolicy:"no-referrer"},14e3);if(r.ok&&(r.headers.get("content-type")||"").startsWith("image")){const bl=await r.blob();if(bl.size>6e3){SRV.done("media","Pollinations","תמונה");return bl;}}}catch{}return null;}
+
 async function runMediaAI(kind,prompt,rAtt){
-  const isV=kind==="vid",isEd=kind==="img"&&rAtt?.type==="image",b=ce("div");b.className="msg a";let cn=0,iv=0;const okCb=()=>!cn;
-  b.innerHTML=`<div class="pwrap"><div style="display:flex;justify-content:space-between;font-size:.78rem"><span id="plbl">${isV?"🎬 מייצר/עורך סרטון AI...":(isEd?"✏️ עורך תמונה AI...":"🎨 יוצר תמונה AI...")}</span><strong id="ppct">5%</strong><button type="button" id="mcanc" class="chip">⏹</button></div><div class="pbar"><div id="pfil" class="pfill"></div></div></div>`;
+  const isV=kind==="vid";
+  const srcImg=rAtt?.type==="image"?rAtt:null;
+  const srcVid=rAtt?.type==="video"?rAtt:null;
+  const isImgEdit=!isV&&!!srcImg;
+  const isVidEdit=isV&&!!srcVid;
+
+  const b=ce("div");b.className="msg a";let cn=0,iv=0;const okCb=()=>!cn;
+  const lblTxt=isVidEdit?"✂️ עורך סרטון AI...":(isV?(srcImg?"🎞️ מנפיש תמונה לווידאו...":"🎬 מייצר סרטון AI..."):(isImgEdit?"✏️ עורך תמונה AI...":"🎨 יוצר תמונה AI..."));
+  b.innerHTML=`<div class="pwrap"><div style="display:flex;justify-content:space-between;font-size:.78rem"><span id="plbl">${lblTxt}</span><strong id="ppct">5%</strong><button type="button" id="mcanc" class="chip">⏹</button></div><div class="pbar"><div id="pfil" class="pfill"></div></div></div>`;
   b.querySelector("#mcanc").onclick=()=>{cn=1;clearInterval(iv);b.remove();updChatTA();};$("chat").appendChild(b);updChatTA();$("chat").scrollTop=9e9;
-  let pct=5;iv=setInterval(()=>{if(pct<86){pct+=isV?1.2:2.5;b.querySelector("#ppct").innerText=floor(pct)+"%";b.querySelector("#pfil").style.width=pct+"%";}},450);
+  let pct=5;iv=setInterval(()=>{if(pct<88){pct+=isV?1.1:2.4;b.querySelector("#ppct").innerText=floor(pct)+"%";b.querySelector("#pfil").style.width=pct+"%";}},450);
+
   let res=null;
   try{
-    SRV.begin("media",isV?"LTX / Fal":"FLUX / Gemini",isV?"וידאו":"תמונה");
-    const prImg=rAtt?.type==="image"?await pIm(rAtt.blob,1024):null,en=await trE(prompt);
-    if(isEd&&prImg){
-      res=await rwk("gemini",k=>gIC(k,[{inlineData:{mimeType:"image/jpeg",data:prImg.b64}},{text:`Edit this exact image cleanly keeping identity and background unless asked: ${en}`}],24e3),okCb);
-      if(!res&&!cn)res=await grRun(["black-forest-labs/FLUX.1-Kontext-Dev","Qwen/Qwen-Image-Edit","multimodalart/Qwen-Image-Edit-Fast"],{file:prImg.blob,fn:"i.jpg",ms:22e3,pL:1,okCb,hubCh:"media",actLbl:"עריכה",epFilter:ep=>!/polish|rewrite|upload|preview/i.test(ep),psFilter:ps=>hasImgArg(ps)&&hasPromptArg(ps),onArgs:(ps,f)=>ps.map((x,i)=>{const pn=(x.parameter_name||x.label||"").toLowerCase(),cp=(x.component||"").toLowerCase();if(cp.includes("gallery"))return[{image:f,caption:null}];if(cp.includes("image")||/image|img|input_image/.test(pn))return f;if(/prompt|instruction|caption|edit/.test(pn)||(i===0&&x.type==="string"))return en;return x.parameter_has_default?x.parameter_default:null;})});
+    SRV.begin("media",isV?"LTX / Space":"FLUX / Gemini",isVidEdit?"עריכת וידאו":(isV?"וידאו":"תמונה"));
+    const prImg=srcImg?await pIm(srcImg.blob,1024):null,en=await trE(prompt);
+
+    if(isImgEdit&&prImg){
+      res=await rwk("gemini",k=>gIC(k,[{inlineData:{mimeType:"image/jpeg",data:prImg.b64}},{text:`Edit this exact image cleanly keeping subject identity and background unless asked otherwise: ${en}`}],24e3),okCb);
+      if(!res&&!cn)res=await grRun(["black-forest-labs/FLUX.1-Kontext-Dev","Qwen/Qwen-Image-Edit","multimodalart/Qwen-Image-Edit-Fast"],{file:prImg.blob,fn:"i.jpg",ms:25e3,pL:1,okCb,hubCh:"media",actLbl:"עריכת תמונה",epFilter:ep=>!/polish|rewrite|upload|preview/i.test(ep),psFilter:ps=>hasImgArg(ps)&&hasPromptArg(ps),onArgs:(ps,f)=>ps.map((x,i)=>{const pn=(x.parameter_name||x.label||"").toLowerCase(),cp=(x.component||"").toLowerCase();if(cp.includes("gallery"))return[{image:f,caption:null}];if(cp.includes("image")||/image|img|input_image/.test(pn))return f;if(/prompt|instruction|caption|edit/.test(pn)||(i===0&&x.type==="string"))return en;return x.parameter_has_default?x.parameter_default:null;})});
     }else if(!isV){
       res=await rwk("gemini",k=>gIC(k,[{text:en}],2e4),okCb);
       if(!res&&!cn&&gK("hf").length)res=await rwk("hf",async k=>{const r=await pj("https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",{inputs:en},{Authorization:`Bearer ${k}`},16e3);if(!r.ok)throw{status:r.status};return(r.headers.get("content-type")||"").startsWith("image")?await r.blob():null;},okCb);
       if(!res&&!cn)res=await pollImgGen(en,okCb);
       if(!res&&!cn)res=await grRun(["black-forest-labs/FLUX.1-schnell","stabilityai/sdxl-turbo"],{ms:18e3,okCb,hubCh:"media",actLbl:"FLUX",psFilter:ps=>ps.some(x=>(x.parameter_name||"").includes("prompt")),onArgs:ps=>ps.map((x,i)=>((x.parameter_name||"").includes("prompt")||i===0)?en:(x.parameter_has_default?x.parameter_default:null))});
     }else{
-      if(gK("fal").length)res=await rwk("fal",async k=>{const ep=prImg?"fal-ai/ltx-video/image-to-video":"fal-ai/ltx-video",r=await pj(`https://fal.run/${ep}`,prImg?{prompt:en,image_url:`data:image/jpeg;base64,${prImg.b64}`}:{prompt:en},{Authorization:`Key ${k}`},45e3);if(!r.ok)throw{status:r.status};const vu=(await r.json())?.video?.url;if(!vu)return null;const bl=await(await fto(vu,{},15e3)).blob();if(bl?.size>1e3){SRV.done("media","Fal LTX-Video","וידאו");return bl;}return null;});
-      if(!res&&!cn)res=await grRun(["Lightricks/ltx-video-distilled","alexnasa/ltx-2-TURBO","Wan-AI/Wan2.1-I2V-14B-480P"],{file:prImg?.blob||null,fn:"f.jpg",ms:45e3,okCb,hubCh:"media",actLbl:"וידאו",psFilter:ps=>ps.some(x=>/prompt|text|instruction/i.test(x.parameter_name||"")||x.type==="string"),onArgs:(ps,f)=>ps.map((x,i)=>{const pn=(x.parameter_name||x.label||"").toLowerCase(),cp=(x.component||"").toLowerCase();if((cp.includes("image")||pn.includes("image")||pn==="img"||pn==="input_image"||pn==="first_frame")&&f)return f;if(/prompt|text|instruction|caption/.test(pn)||(i===0&&x.type==="string"))return en;return x.parameter_has_default?x.parameter_default:null;})});
+      if(gK("fal").length){
+        res=await rwk("fal",async k=>{
+          const ep=isVidEdit?"fal-ai/wan-v2v":(prImg?"fal-ai/ltx-video/image-to-video":"fal-ai/ltx-video");
+          const body=isVidEdit?{prompt:en,video_url:await toDataUrl(srcVid.blob)}:(prImg?{prompt:en,image_url:`data:image/jpeg;base64,${prImg.b64}`}:{prompt:en});
+          const r=await pj(`https://fal.run/${ep}`,body,{Authorization:`Key ${k}`},55e3);
+          if(!r.ok)throw{status:r.status};
+          const vu=(await r.json())?.video?.url;if(!vu)return null;
+          const bl=await(await fto(vu,{},20e3)).blob();
+          if(bl?.size>1e3){SRV.done("media","Fal Video","וידאו");return bl;}
+          return null;
+        },okCb);
+      }
+      const customSpace=(lg("y_vid_space")||"").trim();
+      const spaces=[
+        ...(customSpace?[customSpace]:[]),
+        ...(isVidEdit?["Wan-AI/Wan2.1-V2V-14B","Lightricks/ltx-video-distilled"]:(prImg?["Wan-AI/Wan2.1-I2V-14B-480P","Lightricks/ltx-video-distilled"]:["Lightricks/ltx-video-distilled","Wan-AI/Wan2.1-T2V-1.3B"]))
+      ];
+      if(!res&&!cn){
+        res=await grRun(spaces,{
+          file:srcVid?.blob||prImg?.blob||null,
+          fn:srcVid?"v.mp4":"f.jpg",
+          ms:60e3,okCb,hubCh:"media",actLbl:isVidEdit?"עריכת וידאו":"וידאו",
+          psFilter:ps=>ps.some(x=>/prompt|text|instruction/i.test(x.parameter_name||"")||x.type==="string"),
+          onArgs:(ps,f)=>ps.map((x,i)=>{
+            const pn=(x.parameter_name||x.label||"").toLowerCase(),cp=(x.component||"").toLowerCase();
+            if(srcVid&&(cp.includes("video")||/video|input_video/.test(pn))&&f)return f;
+            if(prImg&&(cp.includes("image")||/image|img|first_frame/.test(pn))&&f)return f;
+            if(/prompt|text|instruction|caption/.test(pn)||(i===0&&x.type==="string"))return en;
+            return x.parameter_has_default?x.parameter_default:null;
+          })
+        });
+      }
     }
   }finally{clearInterval(iv);}
+
   if(cn)return;
-  if(!res){b.innerHTML="";const sp=ce("span");sp.innerText="⚠️ שרתי היצירה עמוסים כרגע (נסה להוסיף מפתח Gemini / HuggingFace / Fal).";b.appendChild(sp);if(liveOn)speak("שרתי היצירה עמוסים כרגע.");return;}
+  if(!res){b.innerHTML="";const sp=ce("span");sp.innerText="⚠️ לא הצלחתי להשלים את היצירה/עריכה (תור או מגבלת ספק). אפשר להגדיר Space/URL בשרתים או להוסיף מפתח.";b.appendChild(sp);if(liveOn)speak("שרתי היצירה עמוסים כרגע.");return;}
   const url=ou(res);lastOut={type:isV?"video":"image",blob:res,url};
   b.innerHTML="";
-  if(isV){const v=ce("video");v.src=url;v.controls=1;v.playsInline=1;b.appendChild(v);const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד MP4",()=>saveToPhone(res,`yaniv_${Date.now()}.mp4`),"chip gold"));b.appendChild(ac);}
-  else{const im=ce("img");im.src=url;im.onclick=()=>pickImg(res,url);b.appendChild(im);const ac=ce("div");ac.className="macts";ac.append(mkB("⬇️ הורד",()=>saveToPhone(res,`yaniv_${Date.now()}.png`),"chip gold"),mkB("✏️ ערוך",()=>{pickImg(res,url);setCreateMode("img");}),mkB("🎬 הנפש לסרטון",()=>{pickImg(res,url);setCreateMode("vid");}));b.appendChild(ac);}
+  if(isV){
+    const v=ce("video");v.src=url;v.controls=1;v.playsInline=1;b.appendChild(v);
+    const ac=ce("div");ac.className="macts";
+    ac.append(mkB("⬇️ הורד MP4",()=>saveToPhone(res,`yaniv_${Date.now()}.mp4`),"chip gold"),mkB("✂️ ערוך וידאו זה",()=>pickVid(res,url)));
+    b.appendChild(ac);
+  }else{
+    const im=ce("img");im.src=url;im.onclick=()=>pickImg(res,url);b.appendChild(im);
+    const ac=ce("div");ac.className="macts";
+    ac.append(mkB("⬇️ הורד",()=>saveToPhone(res,`yaniv_${Date.now()}.png`),"chip gold"),mkB("✏️ ערוך",()=>{pickImg(res,url);setCreateMode("img");}),mkB("🎬 הנפש לווידאו",()=>{pickImg(res,url);setCreateMode("vid");}));
+    b.appendChild(ac);
+  }
   bLP(b,b);updChatTA();const rid=await sCMsg({id:"c_"+Date.now(),who:"a",txt:"",mediaType:isV?"video":"image",blob:res});b.dataset.recId=rid;
-  if(autoSpeak||liveOn)speak(isV?"הסרטון מוכן!":(isEd?"התמונה נערכה!":"התמונה מוכנה!"));
+  if(autoSpeak||liveOn)speak(isV?(isVidEdit?"הסרטון נערך!":"הסרטון מוכן!"):(isImgEdit?"התמונה נערכה!":"התמונה מוכנה!"));
 }
 
 async function mkMelodyWav(dur=10,happy=1){
@@ -728,16 +803,20 @@ async function sendMsg(to=null,liveEl=null){
   unlock();const inp=$("cIn"),txt=(to??inp.value).trim();
   if(!txt&&!att){if(liveEl)liveEl.remove();return;}
   if(!to)inp.value="";if(!att&&txt&&hVC(txt)){if(liveEl)liveEl.remove();return;}
-  const ra=att?{...att}:null,cm=createMode,um=txt||(ra?.type==="image"?"תאר מה בתמונה":(ra?.type==="doc"?`סכם את המסמך ${ra.name}`:"המשך"));
+  const ra=att?{...att}:null,cm=createMode,um=txt||(ra?.type==="image"?"תאר מה בתמונה":(ra?.type==="video"?"ערוך את הסרטון הזה":(ra?.type==="doc"?`סכם את המסמך ${ra.name}`:"המשך")));
   if(liveEl){const s=liveEl.querySelector("span");if(s)s.innerText=um;sCMsg({id:"u_"+Date.now(),who:"u",txt:um,mediaType:"",url:""});}
   else if(txt)addMsg("u",txt);cAtt();setCreateMode("");
 
   if(cm==="mus"||wantsAIMus(um)){await runMusicAI(um);return;}
-  if(cm==="vid"||wantsAIV(um)){const tg=ra?.type==="image"?ra:(lastOut?.type==="image"?lastOut:null);await runMediaAI("vid",um,tg);return;}
+  if(cm==="vid"||wantsAIV(um)||(ra?.type==="video"&&isEditCmd(um))){
+    const tg=ra?.type==="video"?ra:(ra?.type==="image"?ra:(lastOut?.type==="video"||lastOut?.type==="image"?lastOut:null));
+    await runMediaAI("vid",um,tg);return;
+  }
   if(cm==="img"||wantsAII(um)||(ra?.type==="image"&&isEditCmd(um))||(lastOut?.type==="image"&&isEditCmd(um)&&/תמונה|רקע|חולצה|כובע|צבע/.test(um))){
     const tg=ra?.type==="image"?ra:(lastOut?.type==="image"&&isEditCmd(um)?lastOut:null);
     await runMediaAI("img",um,tg);return;
   }
+  if(ra?.type==="video"){await runMediaAI("vid",um,ra);return;}
   if(ra?.type==="image"){const pr=await pIm(ra.blob,1024);await runChatTurn(um,async(ms,me)=>(await askVision(um,pr.b64,"image/jpeg"))||(await aAI(um,ms,me)));return;}
   if(ra?.type==="doc"){
     const docAsk=`להלן תוכן המסמך "${ra.name}":\n${ra.text||"(קובץ בינארי/סרוק)"}\n\nשאלת המשתמש: ${um}`;
