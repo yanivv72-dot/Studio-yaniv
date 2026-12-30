@@ -575,9 +575,7 @@ async function searchTelegramMedia(q,enQ,wantVid=1){
           const txt=(bk.match(/tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/i)?.[1]||"").replace(/<[^>]+>/g," ").trim();
           const dtM=bk.match(/datetime="([^"]+)"/i),ts=dtM?parseDateMs(dtM[1]):0,ms=strictMatchScore(txt||ch,q,enQ);
           if(wantVid&&vidM?.[1])out.push({streamUrl:vidM[1].replace(/&amp;/g,"&"),src:"Telegram MP4",title:txt.slice(0,70)||`@${ch}`,durText:"TG MP4",pubTs:ts,_tier:ms.tier,_sc:ms.sc});
-          else if(!wantVid&&(audM?.[1]||vidM?.[1]))out.push({id:"tg_"+ch+"_"+hashStr(audM?.[1]||vidM?.[1]),title:txt.slice(0,70)||`@${ch}`,artist:`@${ch}`,art:"",streamUrl:(audM?.[1]||vidM?.[1]).replace(/&amp;/g,"&"),ext:"mp3",dur:0,pubTs:ts,_tier:ms.tier,_sc:ms.sc,src:"Telegram
-
-```html
+          else if(!wantVid&&(audM?.[1]||vidM?.[1]))out.push({id:"tg_"+ch+"_"+hashStr(audM?.[1]||vidM?.[1]),title:txt.slice(0,70)||`@${ch}`,artist:`@${ch}`,art:"",streamUrl:(audM?.[1]||vidM?.[1]).replace(/&amp;/g,"&"),ext:"mp3",dur:0,pubTs:ts,_tier:ms.tier,_sc:ms.sc,src:"Telegram```html
 "});
         }
       })
@@ -1355,4 +1353,4 @@ window.addEventListener("DOMContentLoaded",async()=>{
 });
 </script>
 </body>
-</html
+</html>
